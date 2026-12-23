@@ -3,6 +3,7 @@ import json, re, sys, time
 import litert_lm
 from litert_lm import SamplerConfig
 m, giris, cikis = sys.argv[1:]
+import os; os.makedirs("/tmp/lmcache", exist_ok=True)
 E = litert_lm.Engine(m, max_num_tokens=4096, cache_dir="/tmp/lmcache")
 def metin(r):
     if isinstance(r, dict): c = r.get("content", r)

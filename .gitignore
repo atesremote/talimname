@@ -1,4 +1,6 @@
 node_modules/
 cikti/
+build/
+.gradle/
 *.keystore
 sifre.txt

@@ -15,15 +15,23 @@ jobs:
           v=$(node -p "require('./package.json').version"); echo "v=$v" >> "$GITHUB_OUTPUT"
           gh release view "v$v" >/dev/null 2>&1 && echo "var=1" >> "$GITHUB_OUTPUT" || true
       - if: steps.s.outputs.var != '1'
+        uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - if: steps.s.outputs.var != '1'
+        uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.13" }
+      - if: steps.s.outputs.var != '1'
         env:
           GH_TOKEN: ${{ github.token }}
           ANAHTAR_B64: ${{ secrets.ANAHTAR_B64 }}
           ANAHTAR_SIFRE: ${{ secrets.ANAHTAR_SIFRE }}
           ANAHTAR: ${{ runner.temp }}/talimname.keystore
         run: |
-          sudo apt-get update && sudo apt-get install -y aapt apksigner zipalign libandroid-23-java dalvik-exchange default-jdk-headless
-          npm ci
+          test -n "$ANAHTAR_B64" -a -n "$ANAHTAR_SIFRE" || { echo "::error::ANAHTAR_B64 ya da ANAHTAR_SIFRE gizli değeri yok"; exit 1; }
+          npm ci && npm run build && npm test
           echo "$ANAHTAR_B64" | base64 -d > "$ANAHTAR"
-          ./derle.sh
-          v=${{ steps.s.outputs.v }}
-          gh release create "v$v" "cikti/talimname-$v.apk" --title "Talimname $v" --notes-file YENILIKLER.md
+          gradle --no-daemon :android:assembleRelease
+          v=${{ steps.s.outputs.v }}; f="talimname-$v.apk"; cp android/build/outputs/apk/release/*.apk "$f"
+          # Kurulu uygulamalar ancak aynı imzayla güncellenir
+          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -1)/apksigner verify --print-certs "$f" | grep -q 8b27a897ea6e36f76371476038f6ea89cddd8f69dccc0e875236ae0f7cdbd9d3 || { echo "::error::İmza eski sürümle aynı değil"; exit 1; }
+          gh release create "v$v" "$f" --title "Talimname $v" --notes-file YENILIKLER.md
