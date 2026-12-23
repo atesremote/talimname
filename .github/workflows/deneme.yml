@@ -1,7 +1,7 @@
 name: Deneme
 # main dışındaki dallarda: APK derlenir, gerçek modele soru sorulur, sanal telefonda denenir.
 on:
-  push: { branches-ignore: [main, deneme-sonuc] }
+  push: { branches-ignore: [main, deneme-sonuc, deneme-apk] }
 permissions: { contents: write }
 concurrency: { group: "deneme-${{ github.ref }}", cancel-in-progress: true }
 env: { MODEL: "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/6e5c4f1e395deb959c494953478fa5cec4b8008f/gemma-4-E2B-it.litertlm" }
@@ -32,6 +32,11 @@ jobs:
         with: { name: sonuc-apk, path: sonuc }
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: "android/build/outputs/apk/*/*.apk" }
+      - env: { T: "${{ github.token }}" }
+        run: | # denemek için: APK parçalar hâlinde geçici dala
+          mkdir p; split -b 45M android/build/outputs/apk/release/android-release.apk p/apk.; sha256sum android/build/outputs/apk/release/android-release.apk > p/ozet; cd p
+          git init -q -b deneme-apk; git config user.name bot; git config user.email bot@users.noreply.github.com; git add -A; git commit -qm "${{ github.sha }}"
+          git push -qf "https://x-access-token:$T@github.com/${{ github.repository }}" deneme-apk
   model:
     runs-on: ubuntu-24.04
     steps:
