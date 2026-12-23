@@ -4,3 +4,5 @@ build/
 .gradle/
 *.keystore
 sifre.txt
+.yedek
+__pycache__/
