@@ -153,5 +153,11 @@
   "diger": "sınav test soru çalışma",
   "renk": "#3f4a5a",
   "soru": true
+ },
+ {
+  "id": "harita-okuma-rehberi",
+  "ad": "Harita Okuma Rehberi",
+  "renk": "#5a2a22",
+  "dosya": "harita-okuma-rehberi-yeni.pdf"
  }
 ]
