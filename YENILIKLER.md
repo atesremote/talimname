@@ -1,4 +1,4 @@
-- Yapay zekâ artık önce soruyu anlıyor, kitaplarda ilgili sayfaları kendi buluyor, okuyup cevaplıyor.
+- Yapay zekâ artık sorunun aynısını aramıyor: kitaplarda konuyla ilgili yerleri bulup okuyor, cevabı oradan çıkarıyor.
 - Yeni kitaplar: Sağlık Yeteneği Yönetmeliği, Askeri İşaretler ve Kroki Tekniği, SAR 56 Piyade Tüfeği, Atış Emniyeti Talimatı, Ortak Temel Konular Soruları. Ortak Temel Ferdî Eğitim kitabı 237 sayfaya genişledi.
 - Harita Bilgisi özeti kaldırıldı.
 - Klavye açıkken yapay zekâ düğmesinin arama çubuğunun üstüne binmesi düzeltildi.

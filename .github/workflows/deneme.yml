@@ -46,8 +46,7 @@ jobs:
       - run: |
           pip install -q litert-lm; mkdir -p sonuc
           curl -sSL -o /tmp/m.litertlm "$MODEL"; sha256sum /tmp/m.litertlm > sonuc/model.txt; stat -c %s /tmp/m.litertlm >> sonuc/model.txt
-          npm ci; T="python araclar/model_testi.py /tmp/m.litertlm"
-          { node araclar/zeka_istemleri.mjs ara > /tmp/a.json && $T /tmp/a.json /tmp/a2.json && node araclar/zeka_istemleri.mjs coz /tmp/a2.json > /tmp/c.json && $T /tmp/c.json sonuc/model.json sonuc/model.md && $T /tmp/c.json /tmp/d.json sonuc/model-dusun.md dusun; } 2> /tmp/hata.txt || { tail -40 /tmp/hata.txt > sonuc/model-hata.txt; exit 1; }
+          npm ci; node araclar/zeka_istemleri.mjs > /tmp/c.json; python araclar/model_testi.py /tmp/m.litertlm /tmp/c.json sonuc/model.json sonuc/model.md 2> /tmp/hata.txt || { tail -40 /tmp/hata.txt > sonuc/model-hata.txt; exit 1; }
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: sonuc-model, path: sonuc }

@@ -3,7 +3,7 @@ import { kapak } from './kapak.js';
 import { Okuyucu } from './okuyucu.js';
 import { sesHazirla, titre } from './ses.js';
 import * as H from './hesap.js';
-import { yonerge, ARAMA_YONERGE, ifadeler, soruAyir, pasajlar, istem, denetle, sadelestir, eskiyebilir } from './zeka.js';
+import { yonerge, bilinmeyenAd, soruAyir, pasajlar, istem, denetle, sadelestir, eskiyebilir } from './zeka.js';
 
 const $ = s => document.querySelector(s), el = (t, c, m) => { const e = document.createElement(t); if (c) e.className = c; if (m != null) e.textContent = m; return e; };
 const kok = document.documentElement;
@@ -124,23 +124,24 @@ $('#zekaKapat').addEventListener('click', () => pencere(false));
 function cevapKapat() { if (cevap && !cevap.bitti) Y?.zekaDurdur(); cevap = null; $('#cevap').hidden = true; $('#cevap').replaceChildren(); }
 function cevapla(soru) {
   if (cevap && !cevap.bitti && cevap.soru === soru) return; cevapKapat();
-  const kart = el('div', 'cevapKart'), yazi = el('div', 'yazi bekle', 'Soru inceleniyor'); kart.append(yazi); $('#cevap').replaceChildren(kart); $('#cevap').hidden = false; $('#ana').scrollTo({ top: 0, behavior: 'smooth' });
-  cevap = { no: ++soruNo, soru, p: [], metin: '', kart, yazi, asama: 1 };
-  Y.zekaSor(cevap.no, ARAMA_YONERGE, soru.trim().slice(0, 1200));
-}
-function kitaplariOku(c) { // 2. aşama: bulunan sayfaları oku ve çöz
-  const bol = zeka.ram > 11000; c.p = pasajlar(arama, c.soru, ifadeler(c.metin), bol ? { adet: 7, kelime: 230 } : { adet: 4, kelime: 165 }); c.metin = ''; c.asama = 2;
-  if (!c.p.length) { c.bitti = true; c.yazi.classList.remove('bekle'); c.yazi.textContent = 'Kitaplarda bu konuyu bulamadım. Soruyu başka kelimelerle dene.'; return; }
-  const ad = [...new Set(c.p.map(x => x.kitap.ad))]; c.yazi.textContent = `${c.p.length} sayfa okunuyor: ${ad.slice(0, 3).join(', ')}${ad.length > 3 ? ' ve diğerleri' : ''}`;
-  c.no = ++soruNo; Y.zekaSor(c.no, yonerge(c.soru), istem(c.soru, c.p));
+  const kart = el('div', 'cevapKart'), yazi = el('div', 'yazi bekle', 'Kitaplar taranıyor'); kart.append(yazi); $('#cevap').replaceChildren(kart); $('#cevap').hidden = false; $('#ana').scrollTo({ top: 0, behavior: 'smooth' });
+  const c = cevap = { no: ++soruNo, soru, p: [], metin: '', kart, yazi };
+  requestAnimationFrame(() => setTimeout(() => { // önce ekran çizilsin
+    if (cevap !== c) return; const yok = bilinmeyenAd(arama, soru), dur = m => { c.bitti = true; yazi.classList.remove('bekle'); yazi.textContent = m; };
+    if (yok.length) return dur(`Kitapların hiçbirinde “${yok[0]}” geçmiyor, bu yüzden cevap veremiyorum.`);
+    c.p = pasajlar(arama, soru, zeka.ram > 11000 ? { adet: 11, kelime: 140 } : { adet: 6, kelime: 125 });
+    if (!c.p.length) return dur('Kitaplarda bu konuyu bulamadım. Soruyu başka kelimelerle dene.');
+    const ad = [...new Set(c.p.map(x => x.kitap.ad))]; yazi.textContent = `Okunuyor: ${ad.slice(0, 3).join(', ')}${ad.length > 3 ? ' ve diğerleri' : ''}`;
+    Y.zekaSor(c.no, yonerge(soru), istem(soru, c.p));
+  }));
 }
 function cevapYaz(c, metin) { // [1] atıflarını kaynağa giden düğmeye çevir
   c.yazi.classList.remove('bekle'); const parca = metin.replace(/\*\*/g, '').split(/(\[\s*\d+(?:\s*,\s*\d+)*\s*\])/);
   c.yazi.replaceChildren(...parca.map((x, i) => { if (i % 2 === 0) return document.createTextNode(x); const n = +x.match(/\d+/)[0], k = c.p.find(z => z.no === n); if (!k) return document.createTextNode(''); const b = el('button', 'atif', '' + n); b.setAttribute('aria-label', `Kaynak ${n}`); b.onclick = () => c.kart.querySelector(`[data-no="${n}"]`)?.click(); return b; }));
 }
-window.zekaParca = (no, m) => { if (cevap?.no !== no) return; cevap.metin += m; if (cevap.asama === 2 && !'BULUNAMADI'.startsWith(cevap.metin.trim().slice(0, 10))) cevapYaz(cevap, cevap.metin); };
+window.zekaParca = (no, m) => { if (cevap?.no !== no) return; cevap.metin += m; if (!'BULUNAMADI'.startsWith(cevap.metin.trim().slice(0, 10))) cevapYaz(cevap, cevap.metin); };
 window.zekaBitti = (no, hata) => {
-  const c = cevap; if (c?.no !== no) return; if (c.asama === 1 && !hata) { kitaplariOku(c); return; } c.bitti = true;
+  const c = cevap; if (c?.no !== no) return; c.bitti = true;
   if (hata && !c.metin) { c.yazi.classList.remove('bekle'); c.yazi.textContent = hata; return; }
   const d = denetle(c.metin, c.soru, c.p);
   if (d.bulunamadi) { c.yazi.classList.remove('bekle'); c.yazi.textContent = 'Kitaplarda bu sorunun net cevabını bulamadım. Şu sayfalar ilgili olabilir:'; }

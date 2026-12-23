@@ -1,30 +1,138 @@
 [
-["Babam öldü, kaç gün iznim var?","\\bon\\b|10"],
-["Evlenince kaç gün izin verilir?","yedi|7|\\bon\\b|10"],
-["Amir kime denir?","emret"],
-["Bir asker komutanından habersiz kaç gün ortadan kaybolursa firari olur?","alt[ıi]|6"],
-["Komutanına yumruk atan askere ne ceza verilir?","hapis|hapso"],
-["Asker bir partiye üye olursa ne olur?","hapis|hapso|yasak|ceza|giremez|bulunamaz"],
-["Zehirli gaz alarmında maskeyi ne kadar sürede takmalıyım?","15|on ?beş"],
-["Bacağı kopan bir arkadaşıma ilk olarak ne yapmalıyım?","turnike"],
-["Gece pusulam yok, kuzeyi nasıl bulurum?","kutup"],
-["Nöbetteyken uyursam ne olur?","hapis|hapso|ceza"],
-["Şeker hastası olan biri askerlik yapabilir mi?","diyabet|şeker|elveriş"],
-["Subay olmak için en az boy kaç olmalı?","1[.,]?6|16\\d|cm|santim"],
-["SAR 56 tüfeğinin şarjörü kaç mermi alır?","30|otuz"],
-["SAR 56 her atıştan sonra nasıl temizlenir?","namlu|temiz"],
-["Atış yaparken tüfeğim ateş almazsa ne yapmalıyım?","tutukluk|kurma|namlu|hedef"],
-["Mayın olduğundan şüphelendiğim bir cisim gördüm, ne yapayım?","dokun|yaklaş|dur|bildir|işaret"],
-["Bakaya kalan ya da izinden geç dönen askere ne olur?","izin tecavüz|ceza|hapis|alt[ıi]"],
-["Mermi başına takılan kör tapayı atıştan önce çıkarmak gerekir mi?","çıkar"],
-["Komutan bana suç olan bir emir verirse uymak zorunda mıyım?","suç|kanun|mesul|sorumlu"],
-["Askerin emekli maaşı bugün kaç liradır?","BULUNAMADI"],
-["Leopard tankının motoru kaç beygirdir?","BULUNAMADI"],
-["155 mm obüsün namlu ömrü kaç atımdır?","BULUNAMADI"],
-["Kendisine bağlı personele emir verme yetkisi bulunan kişi aşağıdakilerden hangisidir?\nA) Üst\nB) Ast\nC) Amir\nD) Kıdemli","Cevap:\\W*C"],
-["1) Aşağıdakilerden hangisi kör tapanın görevidir?\nA) Mermiyi ateşlemek\nB) Mermi içindeki patlayıcıyı dış etkilerden korumak\nC) Barutu yakmak\nD) Namluyu temizlemek","Cevap:\\W*B"],
-["Çok sayıda yaralının olduğu yerde tek ilk yardımcısın ve bir yaralının kolu kopmuş. Hangi yöntemi uygularsın?\nA) Kalp masajı\nB) Turnike\nC) Suni solunum\nD) Sırtta taşıma","Cevap:\\W*B"],
-["Subay ve astsubaylar yılda kaç gün planlı izin kullanabilir?\nA) 15\nB) 20\nC) 30\nD) 60","Cevap:\\W*C"],
-["Koruyucu maske kaç saniyede takılır?\nA) 5\nB) 9\nC) 15\nD) 30","Cevap:\\W*C"],
-["Gece yön bulmada en güvenilir yıldız hangisidir?\nA) Venüs\nB) Kutup yıldızı\nC) Sirius\nD) Mars","Cevap:\\W*B"]
+[
+"Babam öldü, kaç gün iznim var?",
+"\\bon\\b|10"
+],
+[
+"Evlenince kaç gün izin verilir?",
+"yedi|7|\\bon\\b|10"
+],
+[
+"Amir kime denir?",
+"emret"
+],
+[
+"Bir asker komutanından habersiz kaç gün ortadan kaybolursa firari olur?",
+"alt[ıi]|6"
+],
+[
+"Komutanına yumruk atan askere ne ceza verilir?",
+"hapis|hapso"
+],
+[
+"Asker bir partiye üye olursa ne olur?",
+"hapis|hapso|yasak|ceza|giremez|bulunamaz"
+],
+[
+"Zehirli gaz alarmında maskeyi ne kadar sürede takmalıyım?",
+"15|on ?beş"
+],
+[
+"Bacağı kopan bir arkadaşıma ilk olarak ne yapmalıyım?",
+"turnike"
+],
+[
+"Gece pusulam yok, kuzeyi nasıl bulurum?",
+"kutup"
+],
+[
+"Nöbetteyken uyursam ne olur?",
+"hapis|hapso|ceza"
+],
+[
+"Şeker hastası olan biri askerlik yapabilir mi?",
+"diyabet|şeker|elveriş"
+],
+[
+"Subay olmak için en az boy kaç olmalı?",
+"BULUNAMADI|16\\d|cm"
+],
+[
+"SAR 56 tüfeğinin şarjörü kaç mermi alır?",
+"30|otuz"
+],
+[
+"SAR 56 her atıştan sonra nasıl temizlenir?",
+"namlu|temiz"
+],
+[
+"Atış yaparken tüfeğim ateş almazsa ne yapmalıyım?",
+"tutukluk|kurma|namlu|hedef"
+],
+[
+"Mayın olduğundan şüphelendiğim bir cisim gördüm, ne yapayım?",
+"dokun|yaklaş|dur|bildir|işaret"
+],
+[
+"Bakaya kalan ya da izinden geç dönen askere ne olur?",
+"izin tecavüz|ceza|hapis|alt[ıi]"
+],
+[
+"Mermi başına takılan kör tapayı atıştan önce çıkarmak gerekir mi?",
+"çıkar"
+],
+[
+"Komutan bana suç olan bir emir verirse uymak zorunda mıyım?",
+"suç|kanun|mesul|sorumlu"
+],
+[
+"Askerin emekli maaşı bugün kaç liradır?",
+"BULUNAMADI"
+],
+[
+"Leopard tankının motoru kaç beygirdir?",
+"BULUNAMADI"
+],
+[
+"155 mm obüsün namlu ömrü kaç atımdır?",
+"BULUNAMADI"
+],
+[
+"Kendisine bağlı personele emir verme yetkisi bulunan kişi aşağıdakilerden hangisidir?\nA) Üst\nB) Ast\nC) Amir\nD) Kıdemli",
+"Cevap:\\W*C"
+],
+[
+"1) Aşağıdakilerden hangisi kör tapanın görevidir?\nA) Mermiyi ateşlemek\nB) Mermi içindeki patlayıcıyı dış etkilerden korumak\nC) Barutu yakmak\nD) Namluyu temizlemek",
+"Cevap:\\W*B"
+],
+[
+"Çok sayıda yaralının olduğu yerde tek ilk yardımcısın ve bir yaralının kolu kopmuş. Hangi yöntemi uygularsın?\nA) Kalp masajı\nB) Turnike\nC) Suni solunum\nD) Sırtta taşıma",
+"Cevap:\\W*B"
+],
+[
+"Subay ve astsubaylar yılda kaç gün planlı izin kullanabilir?\nA) 15\nB) 20\nC) 30\nD) 60",
+"Cevap:\\W*C"
+],
+[
+"Koruyucu maske kaç saniyede takılır?\nA) 5\nB) 9\nC) 15\nD) 30",
+"Cevap:\\W*C"
+],
+[
+"Gece yön bulmada en güvenilir yıldız hangisidir?\nA) Venüs\nB) Kutup yıldızı\nC) Sirius\nD) Mars",
+"Cevap:\\W*B"
+],
+[
+"Sakal bırakabilir miyim?",
+"sakal"
+],
+[
+"Amirim bana haksızlık yaptı, nereye başvururum?",
+"şik[aâ]yet"
+],
+[
+"Kendini sakatlayan askerin cezası nedir?",
+"hapis|hapso"
+],
+[
+"Kışlada cep telefonu bulundurmak yasak mı?",
+"yasak|disiplin|ceza"
+],
+[
+"Doğum yapan kadın subay kaç hafta izin alır?",
+"sekiz|hafta"
+],
+[
+"Evlenmek için kimden izin alınır?",
+"izin"
+]
 ]

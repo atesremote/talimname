@@ -12,12 +12,19 @@ const EKLER = ('larimizi lerimizi larimi lerimi larim lerim imizi umuzu imiz umu
   'nindan ninden mektedir maktadir mesine masina mesini masini leri lari lerin larin lere lara lerde larda lerden lardan ' +
   'nin nun dan den tan ten nda nde sina sine sini sunu ndan nden yla yle ler lar dir dur tir tur lik luk mis mus ' +
   'mak mek ecek acak iyor yor in un da de ta te na ne ni nu si su yi yu ya ye im um lim sam sem li lu ci cu la le ma me ir ar er ur ' +
-  'di du i u a e').split(' ').sort((a, b) => b.length - a.length);
+  'di du i u a e dim dum tim tum').split(' ').sort((a, b) => b.length - a.length);
+// Sonu ek gibi görünen ama kökün parçası olan sözcükler
+const KOKLER = ('mayin komutan kumandan radyasyon kadin basin dusman zaman duman orman vatan meydan astsubay subay asker barut fisek roket hedef ' +
+  'emniyet memur kumar silah nobet kamuflaj harekat taarruz savunma malzeme teskere muhabere telsiz karargah garnizon pusula harita rutbe ' +
+  'ameliyat diyabet turnike maske doktor tabip hastane yarali disiplin mahkeme tazminat emekli lojman tabur alay tugay batarya kisla karakol ' +
+  'gorev izin firar isyan hapis ceza yemin bayrak sancak selam sikayet namlu tapa sarjor dipcik mermi kovan kapsul funye').split(' ').sort((a, b) => b.length - a.length);
 const govdeOnbellek = new Map();
 export function govde(t) {
   if (/\d/.test(t) || t.length < 4) return t;
   let g = govdeOnbellek.get(t);
   if (g) return g;
+  g = KOKLER.find(k => t.startsWith(k) && (t.length === k.length || k.length > 4 || EKLER.includes(t.slice(k.length))));
+  if (g) { govdeOnbellek.set(t, g); return g; }
   g = t;
   for (let tur = 0; tur < 3; tur++) {
     const ek = EKLER.find(e => g.length - e.length >= (e.length === 1 || /^([iaeu]r|[dt][iu]r|[iu]m)$/.test(e) ? 4 : 3) && g.endsWith(e) && /[aeiou]/.test(g.slice(0, -e.length)));
@@ -117,11 +124,46 @@ oda-hapsi: oda hapsi
 ogrenci okul kurs: ogrenim kurs okul
 yurtdisi yabanci: yurtdisi yabanci
 mermi menzili uzak: menzil mesafe azami
+seker: diyabet diabet kan
+obezite obez sisman kilolu kilo zayif: kitle indeks agirlik beden
+gormek gozluk gozum goz miyop kor: gorme goz keskinligi
+sagir duymuyor kulak: isitme kulak
+psikoloji depresyon ruh: ruh sagligi psikiyatri
+yumruk tekme saldirmak saldirdi: fiilen taarruz muessir
+habersiz kaybolmak kaybolursa ortadan kacti: izinsiz uzaklasan firar
+kopan kopmus kopma parcalanan: uzuv kopmasi turnike kanama
+arkadasima arkadasim yaraliya: yarali ilk yardim
+haksizlik adaletsizlik: sikayet muracaat
+kanunsuz yasadisi suc: suc maksadi kanun emir
+bagli emrindeki emrinde yetkisi yetki: maiyet emretmek salahiyet emri
+nobetteyken nobette nobetteki: nobet nobetci talimat
+uyursam uyuklamak: uyumak uyuyan nobet talimatindaki
+kuzey guney dogu bati: kuzey yon tayini pusula
+ucak helikopter: hava taarruz ucak
+calismiyor bozuldu atesalmaz almazsa sikisti: tutukluk ariza
+supheli suphelendigim cisim paket: mayin eyp tespit emniyetli
+gecikirsem gecdonmek donmeyen donen: izin tecavuz donmeye mecbur
+yas yasi kacyas: yas haddi yasindan
+isaret sembol: isaret kademe
+radyasyon radyasyondan: radyoaktif serpinti nukleer radyolojik
+kanun disi yasa: suc maksadi
+boy uzunluk: boylari agirlik
+tansiyon tansiyonum: hipertansiyon basinci arteriyel
+sicaktan sicak guneste: sicak carpmasi bitkinligi
 `.trim().split('\n')) { const [a, b] = satir.split(':'); const h = b.trim().split(/[ -]/).map(x => govde(katla(x))); for (const k of a.trim().split(' ')) { const g = govde(katla(k)); KAVRAM.set(g, new Set([...(KAVRAM.get(g) || []), ...h.filter(x => x !== g)])); } }
 
+// Günlük dildeki söz öbekleri → kanun dilindeki karşılığı
+const DEYIM = [
+  [/(suc|kanunsuz|kanun disi|yasa disi|hukuka aykiri|yasadisi)\S*( olan| bir)* emir/, 'suç maksadını ihtiva eden emir faili'],
+  [/emir verme(k| yetkisi| hakki)/, 'emretmek salahiyetini haiz amir'],
+  [/gec (don|kal|kat)|bakaya/, 'izin tecavüzü dönmeye mecbur olduğu'],
+  [/obez|cok kilolu|asiri kilo/, 'vücut kitle indeksi boy ağırlık'],
+  [/en az (kac )?boy|boy (kac|siniri|sarti)/, 'boy ve ağırlık sınırları boyları cm'],
+  [/grev|is birak|toplu/, 'toplu itaatsizlik isyan'],
+];
 const DOLGU = new Set(('ve ile bir bu su o da de mi mu ne nedir neler nelerdir nasil kim kimdir kime denir kac hangi hangisi hakkinda icin ' +
   'olan olarak gibi veya ya ki en cok daha nerede neden nicin var yok midir mudur acaba bana goster bul anlat acikla ara lutfen kitap kitabi talimname talimnamesi sayfa ise yarar yariyor amaci gorevi ben benim bana biz bizim bir seyi sey olur oluyor olursa ederse edilir edilen eder yapilir yapmali yapmaliyim yapilmali gerekir gerek lazim zaman eger isterse istiyorum istersem hak hakkim hakki sonra once iken ise diye gore kadar her tum butun hem ama fakat ancak sadece etti ettim ettin yaptim yaptin oldum olursam edersem yaparsam ne kadar suresi asagidakilerden asagidaki asagida hangisidir hangileri verilen dogrudur yanlistir dogru yanlis ifade bosluga gelmelidir').split(' '));
-const ZAYIF = new Set('say sayil kal kalin dur durdur durdurul yap yapil kullan kullanil gor gorunc bul bulun al alin ver veril git gel ol et sor yaz var kal koy'.split(' ')); // tek başına yer göstermeyen fiiller
+const ZAYIF = new Set('gordu gorurse gormek cisim durum kisi biri say sayil kal kalin dur durdur durdurul yap yapil kullan kullanil gor gorunc bul bulun al alin ver veril git gel ol et sor yaz var kal koy'.split(' ')); // tek başına yer göstermeyen fiiller
 const GENEL = new Set('tsk kanun yonetmelik yonetmeli bilk bilgi not genel ozellik konu ders'.split(' ').map(x => x)); // birçok kitabın adında geçebilen sözcükler
 const TANIM = new Set('nedir ne kimdir kim denir neler nelerdir tanimi tanim demek ise yarar yariyor'.split(' '));
 
@@ -293,6 +335,31 @@ export class Arama {
     if (tanim && /^\p{Lu}\p{L}*$/u.test(once) && !/^madde$/i.test(once)) p *= .35; // "Ön Emir:" sorulan "emir" değil
     if (tanim && /(denir|denilir|demektir|denilmektedir)/.test(katla(sf.ham.slice(y, y + 28).join(' ')))) p += .05;
     return p;
+  }
+
+  // Kitap parçalarını (bkz. parcalar.js) puanlar; ara() gibi eşik uygulamaz, yapay zekânın okuyacağı yerleri seçmek içindir
+  parcaDizini(P) {
+    if (this.pd) return; const gec = new Map(), ilk = new Map(), uz = new Float32Array(P.length); this.sayfalar.forEach((s, n) => ilk.set(s.ki + '/' + s.si, n));
+    P.forEach(([ki, si, a, b], j) => { const s = this.sayfalar[ilk.get(ki + '/' + si)]; let l = 0, h = s.yer.length; while (l < h) { const o = (l + h) >> 1; s.yer[o] < a ? l = o + 1 : h = o; }
+      for (let i = l; i < s.id.length && s.yer[i] < b; i++) { uz[j]++; let g = gec.get(s.id[i]); if (!g) gec.set(s.id[i], g = new Map()); g.set(j, (g.get(j) || 0) + 1); } });
+    this.pd = { gec, uz, ort: uz.reduce((a, b) => a + b, 0) / Math.max(1, P.length), n: P.length };
+  }
+  parcaAra(metin) {
+    const m0 = katla(metin); for (const [d, ek] of DEYIM) if (d.test(m0)) metin += ' ' + ek;
+    const { gec, uz, ort, n } = this.pd, ham = this.#ayir(parcala(metin).slice(0, 60)), puan = new Map(), kac = new Map(), gorulen = new Set();
+    for (const t of ham) {
+      if (DOLGU.has(t) || t.length < 2 || gorulen.has(govde(t))) continue; gorulen.add(govde(t)); const { r } = this.#genislet(t, false), tf = new Map();
+      for (const [i, s] of r) { if (s < .55) continue; const g = gec.get(i); if (g) for (const [j, f] of g) tf.set(j, Math.max(tf.get(j) || 0, s * 2.2 * f / (f + 1.2 * (.4 + .6 * uz[j] / ort)))); }
+      const idf = Math.log(1 + (n - tf.size + .5) / (tf.size + .5)) * (ZAYIF.has(govde(t)) ? .4 : 1);
+      for (const [j, v] of tf) { puan.set(j, (puan.get(j) || 0) + v * idf); kac.set(j, (kac.get(j) || 0) + 1); }
+    }
+    return [...puan].map(([j, v]) => [j, v * (.5 + .5 * (kac.get(j) || 0) / Math.max(1, gorulen.size))]).sort((a, b) => b[1] - a[1]); // sorunun çoğunu karşılayan parça öne
+  }
+
+  biliyor(kelime) { return parcala(kelime).every(t => this.sozluk.has(t) || this.#genislet(t, false).enIyi > 0 || t.length < 4); }
+  eslesen(metin, ham) { // ham kelimelerden soruyla eşleşenlerin sırası
+    const qs = parcala(metin).filter(t => !DOLGU.has(t)).map(t => this.#genislet(t, false).r);
+    return ham.map((h, i) => this.hizliParca(h).some(t => { const id = this.sozluk.get(t); return id !== undefined && qs.some(r => (r.get(id) || 0) >= .55); }) ? i : -1).filter(i => i >= 0);
   }
 
   ara(metin) {

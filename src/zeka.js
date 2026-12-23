@@ -1,20 +1,21 @@
 // Yerel yapay zekânın beyni: hangi sayfaları okuyacağı, ne isteneceği ve cevabın denetimi.
 import { parcala } from './arama.js';
+import { parcala2 } from './parcalar.js';
 
 const TEMEL = `Sen Türk Silahlı Kuvvetleri personeline yardım eden bir talimname asistanısın. Sana kitaplardan alınmış numaralı kaynak metinler ve bir soru verilir.
-Önce bütün kaynakları oku ve anla. Soruyu bu bilgiden sonuç çıkararak çöz. Sorunun cümlesini kaynakta aynen arama, aynı bilgi başka kelimelerle anlatılmış olabilir.
 Kurallar:
-- Yalnızca verilen kaynaklardaki bilgiyi kullan. Kendi bilgini ekleme, tahmin etme.
+- Yalnızca kaynaklardaki bilgiyi kullan. Aynı bilgi kaynakta başka kelimelerle anlatılmış olabilir, anlamına bak.
+- Kaynakların hepsi soruyla ilgili değildir. İlgisiz olanları hiç anma.
 - Süre, sayı, ceza ve madde numaralarını kaynakta yazdığı gibi aktar. Hesap yapma.
 - Her cümlenin sonuna dayandığı kaynağın numarasını köşeli ayraçla yaz: [1]
-- Türkçe, sade ve kısa yaz.
-- Kaynaklar sorudan farklı bir şey anlatıyorsa ya da sorulan bilgi içlerinde açıkça yazmıyorsa yalnızca şunu yaz: BULUNAMADI
-- Kaynaklar birbiriyle çelişirse [1] numaralı kaynağı esas al.
+- Türkçe, sade ve kısa yaz. Başlık, liste ve özet yazma.
+- Sorulan şey kaynaklarda yoksa ya da kaynak başka bir şeyi anlatıyorsa yalnızca şunu yaz: BULUNAMADI
 `;
 export const yonerge = soru => TEMEL + (soruAyir(soru).sik
-  ? `- Soru çoktan seçmeli. Önce kaynağın bu konuda ne dediğini bir cümleyle yaz. Şıkları tek tek açıklama. Anlamı bu cümleye en yakın şıkkı seç.
-- Son satıra yalnızca doğru şıkkın harfini şu biçimde yaz: Cevap: (harf)`
-  : `- Doğrudan sorunun cevabıyla başla. En çok üç kısa cümle yaz.`);
+  ? `- Soru çoktan seçmeli. Yalnızca iki satır yaz.
+- Birinci satır: doğru şıkkı gösteren bilgiyi tek cümleyle yaz.
+- İkinci satır: Cevap: (doğru şıkkın harfi)`
+  : `- İlk cümlede doğrudan soruyu cevapla. En çok üç cümle yaz.`);
 
 // Fotoğraftan gelen soruda şıkları kökten ayır
 export function soruAyir(metin) {
@@ -25,39 +26,33 @@ export function soruAyir(metin) {
   return { kok: metin.replace(/\s+/g, ' ').trim(), sik: '' };
 }
 
-// 1. aşama: model soruyu anlar ve kitaplarda ne aranacağını söyler. Sorunun kelimeleri kitapta geçmese de konu bulunur.
-export const ARAMA_YONERGE = `Sen askerî mevzuat ve talimname uzmanısın. Sana bir soru verilir. Soruyu cevaplama.
-Bu sorunun cevabının yazdığı sayfayı bulmak için kitaplarda aranacak ifadeleri yaz.
-- Tam 5 satır yaz, her satırda 2-5 kelimelik tek bir ifade olsun.
-- Günlük dili resmî terime çevir. Örnek: "askerden kaçmak" için "firar", "izinsiz uzaklaşma".
-- Sorudaki cümleyi aynen tekrarlama. Konunun başlığını, tanımını ve cevapta geçmesi beklenen kelimeleri yaz.
-- Numara, tire ya da açıklama yazma.`;
-export const ifadeler = metin => [...new Set(metin.split(/\n+/).map(x => x.replace(/^[\s\-*•\d.)"“]+|["”.,;:]+$/g, '').replace(/\*\*/g, '').trim()).filter(x => x.length > 3 && x.split(/\s+/).length <= 8))].slice(0, 6);
-
 const soruCumlesi = /aşağıdaki(lerden|\s)|hangisi(dir)?\s*\?|boşlu(ğu|k)\s+doldur/i;
-export function pasajlar(arama, soru, ek = [], { adet = 4, kelime = 165 } = {}) {
-  const { kok, sik } = soruAyir(soru), aday = new Map();
-  const ekle = (q, kat) => { let sira = 0; for (const r of arama.ara(q + ' ').sonuc) { if (r.kitap.soru) continue; for (const y of r.yerler.slice(0, 6)) {
-    const an = r.kitap.id + y.si, p = y.puan * kat - sira * .012, e = aday.get(an); sira++;
-    if (!e) aday.set(an, { kitap: r.kitap, yer: y, puan: p, sayi: 1, kat }); else { e.sayi++; if (p > e.puan) { e.puan = p; if (kat > e.kat - .001) { e.yer = y; e.kat = kat; } } }
-  } } };
-  ekle(kok, 1); ek.forEach(q => ekle(q, .9));
-  if (sik) for (const s of sik.split(/\n|\s(?=\(?[B-Eb-e]\s?[)]\s)/).slice(0, 5)) { const t = s.replace(/^\(?[A-Ea-e]\s?[).\-:]\s*/, ''); if (t.length > 3) ekle(kok + ' ' + t, .85); }
-  const sirali = [...aday.values()].map(x => ({ ...x, puan: x.puan + Math.min(.36, (x.sayi - 1) * .09) })).sort((a, b) => b.puan - a.puan), en = sirali[0]?.puan || 0, r = [];
-  for (const x of sirali) {
-    if (r.length >= adet || x.puan < .3 || x.puan < en * .45) break;
-    const m = parca(x.kitap, x.yer, kelime); if (soruCumlesi.test(m)) continue; // sınav sorusu kaynak sayılmaz
-    r.push({ ...x, no: r.length + 1, metin: m });
+const temizle = m => m.replace(/[●•]+/g, ' ').replace(/([-_.])\1{4,}/g, ' ').replace(/\s+/g, ' ');
+// Modelin okuyacağı yerler: sayfa araması ile paragraf puanı birleştirilir. Sorunun cümlesi kitapta geçmese de konu bulunur.
+export function pasajlar(arama, soru, { adet = 6, kelime = 130 } = {}) {
+  const K = arama.kitaplar, P = arama.parcalar ||= parcala2(K); arama.parcaDizini(P);
+  const { kok, sik } = soruAyir(soru), puan = new Map(), yerler = new Map(), ekle = (j, sira, w = 1) => puan.set(j, (puan.get(j) || 0) + w / (10 + sira));
+  const sayfa = []; for (const r of arama.ara(kok + ' ').sonuc) if (!r.kitap.soru) for (const y of r.yerler.slice(0, 8)) sayfa.push({ ki: K.indexOf(r.kitap), y });
+  sayfa.sort((a, b) => b.y.puan - a.y.puan); let n = 0;
+  for (const { ki, y } of sayfa) { const w = y.isaret[0] ?? 0, j = P.findIndex(p => p[0] === ki && p[1] === y.si && w >= p[2] && w < p[3]); if (j < 0 || yerler.has(j)) continue; yerler.set(j, y); ekle(j, n++); if (n >= 40) break; }
+  arama.parcaAra(kok).slice(0, 40).forEach(([j], i) => ekle(j, i)); if (sik) arama.parcaAra(soru).slice(0, 40).forEach(([j], i) => ekle(j, i, .7));
+  const r = [];
+  for (const [j] of [...puan].sort((a, b) => b[1] - a[1])) {
+    if (r.length >= adet) break; const [ki, si, a, b] = P[j], ham = K[ki].metin[si].split(' ');
+    const e = r.find(x => x.kitap === K[ki] && x.yer.si === si && a < x.b + 25 && b > x.a - 25); // komşu parça: aynı kaynağı uzat
+    if (e) { e.a = Math.min(e.a, a); e.b = Math.max(e.b, b); e.metin = temizle(ham.slice(e.a, e.b).join(' ')); continue; }
+    let m = ham.slice(a, a + kelime); const bit = a + m.length; if (m.length < kelime * .6 && K[ki].metin[si + 1] && bit >= ham.length) m = m.concat(K[ki].metin[si + 1].split(' ').slice(0, kelime - m.length));
+    const metin = temizle(m.join(' ')); if (soruCumlesi.test(metin)) continue; // sınav sorusu kaynak sayılmaz
+    r.push({ kitap: K[ki], yer: yerler.get(j) || { si, puan: 0, isaret: isaretle(arama, kok, ham, a, Math.min(b, ham.length)), alinti: [] }, a, b: bit, metin, no: r.length + 1 });
   }
   return r;
 }
-// Eşleşmenin bulunduğu maddeyi ya da paragrafı baştan al, sayfa biterse sonrakinden devam et
-function parca(kitap, yer, kelime) {
-  const ham = kitap.metin[yer.si].split(' '), ilk = yer.isaret[0] ?? 0; let a = Math.max(0, ilk - 40);
-  for (let j = ilk; j > Math.max(-1, ilk - 95); j--) if (/^madde$/i.test(ham[j]) && /^\d/.test(ham[j + 1] || '')) { a = j; break; }
-  let m = ham.slice(a, a + kelime);
-  if (m.length < kelime * .75 && kitap.metin[yer.si + 1]) m = m.concat(kitap.metin[yer.si + 1].split(' ').slice(0, kelime - m.length));
-  return m.join(' ').replace(/[●•]+/g, ' ').replace(/([-_.])\1{4,}/g, ' ').replace(/\s+/g, ' ');
+// Paragraftan gelen kaynakta kitap açılınca boyanacak kelimeler
+function isaretle(arama, soru, ham, a, b) { const i = arama.eslesen(soru, ham.slice(a, b)).map(x => x + a); return i.length ? i : Array.from({ length: Math.min(8, b - a) }, (_, k) => a + k); }
+// Soruda geçen özel ad ya da model numarası hiçbir kitapta yoksa modele sormadan söyle
+export function bilinmeyenAd(arama, soru) {
+  const { kok } = soruAyir(soru), w = kok.split(/\s+/);
+  return w.filter((x, i) => /^[A-ZÇĞİÖŞÜ][a-zçğıöşü]{3,}|^(?=.*\d)(?=.*[A-Za-z])[\w-]{3,}/.test(x)).map(x => x.replace(/['’].*$|[^\p{L}\p{N}-]+$/gu, '')).filter(x => !arama.biliyor(x));
 }
 
 export const istem = (soru, p) => p.map(x => `[${x.no}] ${x.kitap.ad}, sayfa ${x.yer.si + 1}\n${x.metin}`).join('\n\n') + `\n\nSoru: ${soru.trim().slice(0, 1200)}`;
