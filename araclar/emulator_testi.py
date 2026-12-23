@@ -22,7 +22,9 @@ def js(k):
     W.send(json.dumps({"id": n, "method": "Runtime.evaluate", "params": {"expression": k, "returnByValue": True, "awaitPromise": True}}))
     while True:
         r = json.loads(W.recv())
-        if r.get("id") == n: return r["result"].get("exceptionDetails", {}).get("exception", {}).get("description") or r["result"]["result"].get("value")
+        if r.get("id") == n:
+            if "error" in r or "exceptionDetails" in r["result"]: yaz("JS:", k[:90], json.dumps(r, ensure_ascii=False)[:600]); return None
+            return r["result"]["result"].get("value")
 def bekle(k, sn, ara=1):
     t = time.time()
     while time.time() - t < sn:
@@ -31,7 +33,7 @@ def bekle(k, sn, ara=1):
     return None
 try:
     adb("shell", "am", "start", "-n", f"{P}/.AnaEkran"); W = baglan()
-    yaz("açılış sn", bekle("document.body.dataset.ekran=='giris'", 120)); time.sleep(2); ekran("1-giris")
+    yaz("açılış sn", bekle("window.__uyg&&document.body.dataset.ekran=='giris'", 120)); time.sleep(2); ekran("1-giris")
     js("__uyg.anaEkran()"); time.sleep(2); ekran("2-ana"); yaz("durum", js("Yerel.zekaDurum()"))
     # kamera: yazı okuma
     adb("push", sys.argv[2], "/data/local/tmp/foto.jpg"); adb("shell", "chmod 644 /data/local/tmp/foto.jpg")
@@ -56,6 +58,8 @@ try:
         js("document.querySelector('#araForm').requestSubmit()")
         yaz(q, "→ sn", bekle("__uyg.cevap&&__uyg.cevap.bitti", 700, 3)); yaz(js("document.querySelector('.cevapKart')?.innerText")); time.sleep(1); ekran(f"cevap-{i}")
     js("document.querySelector('.kaynakS').click()"); yaz("kitap", bekle("!document.querySelector('#tuval').hidden&&!__uyg.okur.mesgul", 200)); time.sleep(3); ekran("kitap")
+except BaseException:
+    import traceback; yaz(traceback.format_exc()); ekran('hata'); raise
 finally:
     lg = adb("logcat", "-d").stdout.decode(errors="replace").splitlines()
     open(f"{D}/logcat.txt", "w").write("\n".join([x for x in lg if any(k in x for k in ("AndroidRuntime", "FATAL", "talimname", "litert", "LiteRt", "chromium", "DownloadManager"))][-250:])); L.close()

@@ -3,7 +3,7 @@ import { kapak } from './kapak.js';
 import { Okuyucu } from './okuyucu.js';
 import { sesHazirla, titre } from './ses.js';
 import * as H from './hesap.js';
-import { YONERGE, soruAyir, pasajlar, istem, denetle } from './zeka.js';
+import { yonerge, soruAyir, pasajlar, istem, denetle } from './zeka.js';
 
 const $ = s => document.querySelector(s), el = (t, c, m) => { const e = document.createElement(t); if (c) e.className = c; if (m != null) e.textContent = m; return e; };
 const kok = document.documentElement;
@@ -127,7 +127,7 @@ function cevapla(soru) {
   const p = pasajlar(arama, soru), kart = el('div', 'cevapKart'), yazi = el('div', 'yazi bekle', 'Kitaplar okunuyor'); kart.append(yazi); $('#cevap').replaceChildren(kart); $('#cevap').hidden = false; $('#ana').scrollTo({ top: 0, behavior: 'smooth' });
   cevap = { no: ++soruNo, soru, p, metin: '', kart, yazi };
   if (!p.length) { cevap.bitti = true; yazi.classList.remove('bekle'); yazi.textContent = 'Kitaplarda bu sorunun cevabını bulamadım. Soruyu başka kelimelerle dene.'; return; }
-  Y.zekaSor(cevap.no, YONERGE, istem(soru, p));
+  Y.zekaSor(cevap.no, yonerge(soru), istem(soru, p));
 }
 function cevapYaz(c, metin) { // [1] atıflarını kaynağa giden düğmeye çevir
   c.yazi.classList.remove('bekle'); const parca = metin.replace(/\*\*/g, '').split(/(\[\s*\d+(?:\s*,\s*\d+)*\s*\])/);

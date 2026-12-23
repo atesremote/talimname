@@ -46,8 +46,8 @@ for (const g of ESANLAM) for (const k of g) { const s = esMap.get(k) || new Set(
 // Günlük dil → belgelerdeki resmî karşılık (tek yönlü)
 const KAVRAM = new Map();
 for (const satir of `
-kacmak kacan kacar kacarsa kacarsam kaciyor kactim kacti: firar kacak izinsiz
-firar firari: kacmak izinsiz kacak
+kacmak kacan kacar kacarsa kacarsam kaciyor kactim kacti: firar kacak izinsiz uzaklasan
+firar firari kacak: firar kacmak izinsiz kacak uzaklasan
 dovmek doven dovdu dovus dovuldu dayak vurmak vurdu vuran tokat yumruk kavga: muessir fiil fiilen taarruz darp dovusmek siddet
 kufur kufretmek sovmek soven hakaret: hakaret tahkir sovme hurmetsizlik
 hirsizlik calmak calan caldi calinti: hirsizlik calmak zimmet
@@ -120,8 +120,8 @@ mermi menzili uzak: menzil mesafe azami
 `.trim().split('\n')) { const [a, b] = satir.split(':'); const h = b.trim().split(/[ -]/).map(x => govde(katla(x))); for (const k of a.trim().split(' ')) { const g = govde(katla(k)); KAVRAM.set(g, new Set([...(KAVRAM.get(g) || []), ...h.filter(x => x !== g)])); } }
 
 const DOLGU = new Set(('ve ile bir bu su o da de mi mu ne nedir neler nelerdir nasil kim kimdir kime denir kac hangi hangisi hakkinda icin ' +
-  'olan olarak gibi veya ya ki en cok daha nerede neden nicin var yok midir mudur acaba bana goster bul anlat acikla ara lutfen kitap kitabi talimname talimnamesi sayfa ise yarar yariyor amaci gorevi ben benim bana biz bizim bir seyi sey olur oluyor olursa ederse edilir edilen eder yapilir yapmali yapmaliyim yapilmali gerekir gerek lazim zaman eger isterse istiyorum istersem hak hakkim hakki sonra once iken ise diye gore kadar her tum butun hem ama fakat ancak sadece etti ettim ettin yaptim yaptin oldum olursam edersem yaparsam ne kadar suresi').split(' '));
-const ZAYIF = new Set('dur durdur durdurul yap yapil kullan kullanil gor gorunc bul bulun al alin ver veril git gel ol et sor yaz var kal koy'.split(' ')); // tek başına yer göstermeyen fiiller
+  'olan olarak gibi veya ya ki en cok daha nerede neden nicin var yok midir mudur acaba bana goster bul anlat acikla ara lutfen kitap kitabi talimname talimnamesi sayfa ise yarar yariyor amaci gorevi ben benim bana biz bizim bir seyi sey olur oluyor olursa ederse edilir edilen eder yapilir yapmali yapmaliyim yapilmali gerekir gerek lazim zaman eger isterse istiyorum istersem hak hakkim hakki sonra once iken ise diye gore kadar her tum butun hem ama fakat ancak sadece etti ettim ettin yaptim yaptin oldum olursam edersem yaparsam ne kadar suresi asagidakilerden asagidaki asagida hangisidir hangileri verilen dogrudur yanlistir dogru yanlis ifade bosluga gelmelidir').split(' '));
+const ZAYIF = new Set('say sayil kal kalin dur durdur durdurul yap yapil kullan kullanil gor gorunc bul bulun al alin ver veril git gel ol et sor yaz var kal koy'.split(' ')); // tek başına yer göstermeyen fiiller
 const GENEL = new Set('tsk kanun yonetmelik yonetmeli bilk bilgi not genel ozellik konu ders'.split(' ').map(x => x)); // birçok kitabın adında geçebilen sözcükler
 const TANIM = new Set('nedir ne kimdir kim denir neler nelerdir tanimi tanim demek ise yarar yariyor'.split(' '));
 
