@@ -10,13 +10,16 @@ import android.provider.OpenableColumns;
 import java.io.File;
 import java.io.FileNotFoundException;
 
-/** İndirilen güncellemeyi sistem kurucusuna okutan, tek dosyalık sağlayıcı. */
+/** İndirilen güncellemeyi sistem kurucusuna okutan, kamera uygulamasına da fotoğrafı yazdıran sağlayıcı. */
 public class ApkSaglayici extends ContentProvider {
+    static final String YETKI = "com.atesremote.talimname.apk";
     static final String TUR = "application/vnd.android.package-archive";
     private File dosya() { return new File(getContext().getCacheDir(), "guncelleme.apk"); }
+    private static boolean foto(Uri u) { return "/foto".equals(u.getPath()); }
     @Override public boolean onCreate() { return true; }
-    @Override public String getType(Uri u) { return TUR; }
+    @Override public String getType(Uri u) { return foto(u) ? "image/jpeg" : TUR; }
     @Override public ParcelFileDescriptor openFile(Uri u, String m) throws FileNotFoundException {
+        if (foto(u)) return ParcelFileDescriptor.open(new File(getContext().getCacheDir(), "foto-ham.jpg"), ParcelFileDescriptor.parseMode(m));
         return ParcelFileDescriptor.open(dosya(), ParcelFileDescriptor.MODE_READ_ONLY);
     }
     @Override public Cursor query(Uri u, String[] p, String s, String[] a, String o) {

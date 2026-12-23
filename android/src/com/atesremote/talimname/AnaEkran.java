@@ -35,6 +35,8 @@ public class AnaEkran extends Activity {
     private WebView web;
     private boolean kurulumBekliyor, indiriliyor;
     private int ust, alt;
+    private Zeka zeka;
+    private Kamera kamera;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -48,6 +50,10 @@ public class AnaEkran extends Activity {
             getWindow().getClass().getMethod("setNavigationBarContrastEnforced", boolean.class).invoke(getWindow(), false);
         } catch (Exception ignored) { }
 
+        Zeka.Bildir bildir = new Zeka.Bildir() { @Override public void js(String k) { AnaEkran.this.js(k); } };
+        zeka = new Zeka(getApplicationContext(), bildir);
+        kamera = new Kamera(this, bildir);
+        if ((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
         web = new WebView(this);
         web.setBackgroundColor(Color.rgb(0x3a, 0x07, 0x11));
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -89,7 +95,9 @@ public class AnaEkran extends Activity {
         super.onResume(); web.onResume();
         if (kurulumBekliyor && kurabilir()) { kurulumBekliyor = false; kur(); }
     }
-    @Override protected void onDestroy() { WebView w = web; web = null; w.destroy(); super.onDestroy(); }
+    @Override protected void onDestroy() { WebView w = web; web = null; w.destroy(); zeka.belleBosalt(); super.onDestroy(); }
+    @Override public void onTrimMemory(int s) { super.onTrimMemory(s); if (s >= TRIM_MEMORY_BACKGROUND && zeka != null) zeka.belleBosalt(); }
+    @Override protected void onActivityResult(int kod, int sonuc, Intent i) { if (kod == Kamera.KOD) kamera.geldi(sonuc == RESULT_OK); else super.onActivityResult(kod, sonuc, i); }
 
     /** Uygulama dosyalarını APK içinden sunar. */
     private class Istemci extends WebViewClient {
@@ -100,7 +108,7 @@ public class AnaEkran extends Activity {
             Map<String, String> h = new HashMap<String, String>();
             h.put("Cache-Control", "no-cache");
             try {
-                InputStream in = getAssets().open(yol);
+                InputStream in = yol.equals("foto.jpg") ? new java.io.FileInputStream(Kamera.foto(AnaEkran.this)) : getAssets().open(yol);
                 return new WebResourceResponse(tur(yol), metin(yol) ? "utf-8" : null, 200, "OK", h, in);
             } catch (IOException e) {
                 return new WebResourceResponse("text/plain", "utf-8", 404, "Yok", Collections.<String, String>emptyMap(), null);
@@ -116,6 +124,7 @@ public class AnaEkran extends Activity {
         if (y.endsWith(".css")) return "text/css";
         if (y.endsWith(".json")) return "application/json";
         if (y.endsWith(".webp")) return "image/webp";
+        if (y.endsWith(".jpg")) return "image/jpeg";
         if (y.endsWith(".png")) return "image/png";
         if (y.endsWith(".woff2")) return "font/woff2";
         if (y.endsWith(".ogg")) return "audio/ogg";
@@ -126,6 +135,20 @@ public class AnaEkran extends Activity {
         @JavascriptInterface public void titre(int ms) {
             Vibrator v = (Vibrator) getSystemService(VIBRATOR_SERVICE);
             if (v != null && v.hasVibrator()) v.vibrate(Math.max(1, Math.min(ms, 60)));
+        }
+        @JavascriptInterface public String zekaDurum() { return zeka.durum(); }
+        @JavascriptInterface public void zekaIndir(boolean mobil) { zeka.indir(mobil); }
+        @JavascriptInterface public void zekaIptal() { zeka.iptal(); }
+        @JavascriptInterface public void zekaSil() { zeka.sil(); }
+        @JavascriptInterface public void zekaSor(int no, String yonerge, String istem) { zeka.sor(no, yonerge, istem); }
+        @JavascriptInterface public void zekaDurdur() { zeka.durdur(); }
+        @JavascriptInterface public void fotoCek() { runOnUiThread(new Runnable() { @Override public void run() { kamera.cek(); } }); }
+        @JavascriptInterface public void fotoOku(double x0, double y0, double x1, double y1) { kamera.oku(x0, y0, x1, y1); }
+        /** Kamera açıkken sistem uygulamayı kapattıysa bekleyen fotoğrafı bir kez bildirir. */
+        @JavascriptInterface public boolean fotoBekliyor() {
+            boolean v = getSharedPreferences("foto", 0).getBoolean("bekliyor", false);
+            if (v) getSharedPreferences("foto", 0).edit().putBoolean("bekliyor", false).apply();
+            return v;
         }
         @JavascriptInterface public void guncelle(final String adres) {
             if (indiriliyor) return;

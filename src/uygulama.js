@@ -3,6 +3,7 @@ import { kapak } from './kapak.js';
 import { Okuyucu } from './okuyucu.js';
 import { sesHazirla, titre } from './ses.js';
 import * as H from './hesap.js';
+import { YONERGE, soruAyir, pasajlar, istem, denetle } from './zeka.js';
 
 const $ = s => document.querySelector(s), el = (t, c, m) => { const e = document.createElement(t); if (c) e.className = c; if (m != null) e.textContent = m; return e; };
 const kok = document.documentElement;
@@ -39,11 +40,11 @@ $('#giris').addEventListener('submit', async e => {
 $('#goz').addEventListener('click', () => { const s = $('#sifre'), a = s.type === 'password'; s.type = a ? 'text' : 'password'; $('#goz').textContent = a ? 'Gizle' : 'Göster'; });
 
 // ---- arama ----
-function anaEkran() { goster('ana'); girdi.value = ''; listele(); }
+function anaEkran() { goster('ana'); girdi.value = ''; listele(); zekaBasla(); }
 let zaman;
-girdi.addEventListener('input', () => { clearTimeout(zaman); zaman = setTimeout(listele, 120); });
-$('#araForm').addEventListener('submit', e => { e.preventDefault(); girdi.blur(); });
-$('#temizle').addEventListener('click', () => { girdi.value = ''; listele(); girdi.focus(); });
+girdi.addEventListener('input', () => { clearTimeout(zaman); tamSoru = ''; zaman = setTimeout(listele, 120); });
+$('#araForm').addEventListener('submit', e => { e.preventDefault(); girdi.blur(); clearTimeout(zaman); listele(); if (zeka.durum === 'hazir' && soruMu(girdi.value)) cevapla(tamSoru || girdi.value); });
+$('#temizle').addEventListener('click', () => { girdi.value = ''; tamSoru = ''; listele(); girdi.focus(); });
 
 function komut(q) {
   const k = q.toLocaleLowerCase('tr').trim();
@@ -51,10 +52,11 @@ function komut(q) {
   if (k === 'sürüm' || k === 'güncelleme') return [`Sürüm ${H.SURUM}. Güncellemeleri denetle`, async e => { e.textContent = 'Denetleniyor'; e.textContent = (await guncelleBak()) ? 'Yeni sürüm bulundu' : 'Yeni sürüm bulunamadı'; }];
 }
 function listele() {
-  const q = girdi.value, kap = $('#sonuc'); document.body.classList.toggle('dolu', !!q.trim()); $('#temizle').hidden = !q;
+  const q = girdi.value, kap = $('#sonuc'); document.body.classList.toggle('dolu', !!q.trim()); $('#temizle').hidden = !q; cevapKapat();
   if (!q.trim()) { kap.replaceChildren(); $('#duzeltme').textContent = ''; return; }
   const km = komut(q);
   if (km) { const d = el('button', 'komut', km[0]); d.onclick = () => km[1](d); $('#duzeltme').textContent = ''; kap.replaceChildren(d); return; }
+  if (zeka.durum === 'hazir' && soruMu(q)) { const d = el('button', 'altin', 'Yapay zekâ cevaplasın'); d.id = 'sorBtn'; d.onclick = () => { girdi.blur(); cevapla(tamSoru || q); }; $('#cevap').replaceChildren(d); $('#cevap').hidden = false; }
   const { sonuc, duzeltme } = arama.ara(q);
   $('#duzeltme').textContent = duzeltme ? `“${duzeltme.join(' ')}” için sonuçlar gösteriliyor` : '';
   const eski = new Map([...kap.children].filter(x => x.dataset.id).map(x => [x.dataset.id, x])), once = new Map([...eski].map(([i, e]) => [i, e.getBoundingClientRect().top]));
@@ -88,10 +90,94 @@ function satir(r, q, e, i) {
   return e;
 }
 
+// ---- yapay zekâ ----
+const Y = window.Yerel?.zekaDurum ? window.Yerel : null, gb = b => (b / 1e9).toLocaleString('tr', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + ' GB';
+let zeka = { durum: 'yok' }, zekaZaman, tamSoru = '', soruNo = 0, cevap = null, hizOlcum = null;
+const soruMu = q => q.trim().split(/\s+/).length > 1 && !komut(q);
+function zekaBasla() { if (!Y) return; $('#kamera').hidden = false; $('#zekaAlt').hidden = false; window.zekaDurum(); if (Y.fotoBekliyor()) kirpAc(); }
+window.zekaDurum = () => {
+  if (!Y) return; clearTimeout(zekaZaman); const once = zeka.durum; zeka = JSON.parse(Y.zekaDurum());
+  const a = $('#zekaAlt'), t = $('#zekaYazi'), d = zeka.durum, y = d === 'dogrulama' ? zeka.yuzde : zeka.inen ? zeka.inen / zeka.toplam * 100 : 0; let kalan = '';
+  if (d === 'iniyor') {
+    const s = performance.now(); if (!hizOlcum || zeka.inen < hizOlcum.b) hizOlcum = { t: s, b: zeka.inen };
+    const sn = (s - hizOlcum.t) / 1000; if (sn > 4 && zeka.inen > hizOlcum.b) { const k = (zeka.toplam - zeka.inen) / ((zeka.inen - hizOlcum.b) / sn); kalan = k < 90 ? 'bir dakikadan az kaldı' : `yaklaşık ${Math.round(k / 60)} dakika kaldı`; }
+  } else hizOlcum = null;
+  a.style.setProperty('--i', (d === 'hazir' || d === 'yok' ? 0 : y) + '%'); a.classList.toggle('sakin', d === 'hazir');
+  t.textContent = d === 'hazir' ? 'Yapay zekâ hazır' : d === 'iniyor' ? `İndiriliyor %${Math.floor(y)}, ${gb(zeka.inen)} / ${gb(zeka.toplam)}` : d === 'bekliyor' ? (zeka.wifi ? 'Wi-Fi bekleniyor' : 'Bağlantı bekleniyor') + `, %${Math.floor(y)}` : d === 'dogrulama' ? `Dosya denetleniyor %${Math.floor(y)}` : zeka.hata ? 'Yapay zekâ indirilemedi' : `Yapay zekâyı indir (${gb(zeka.toplam)})`;
+  const b = $('#zekaBilgi'), is = $('#zekaIs'); is.disabled = false; is.hidden = false;
+  if (d === 'hazir') { b.textContent = `Sorularını bu telefonda, internetsiz cevaplıyor. Yalnızca kitaplardaki bilgiyi kullanır ve kaynağını gösterir.\n${gb(zeka.toplam)} yer kaplıyor.`; is.textContent = 'Yapay zekâyı sil'; is.onclick = () => { if (is.dataset.emin) { delete is.dataset.emin; Y.zekaSil(); pencere(false); } else { is.dataset.emin = 1; is.textContent = 'Silmek için bir daha dokun'; } }; }
+  else if (d === 'dogrulama') { b.textContent = 'İndirme bitti. Dosyanın eksiksiz olduğu denetleniyor.'; is.hidden = true; }
+  else if (d === 'yok') {
+    const yer = zeka.bos < zeka.toplam + 5e8;
+    b.textContent = (zeka.hata ? zeka.hata + '\n' : '') + (!zeka.uygun ? 'Bu telefonun belleği yapay zekâ için yeterli değil. En az 6 GB RAM gerekiyor. Arama ve kamera yine çalışır.'
+      : yer ? `İndirmek için ${gb(zeka.toplam + 5e8)} boş yer gerekiyor. Telefonda ${gb(zeka.bos)} var.`
+      : `Sorularını kitaplardan bulup cevaplayan Gemma 4 modeli telefona iner. İndirdikten sonra internet gerekmez.\nBoyut ${gb(zeka.toplam)}, boş yerin ${gb(zeka.bos)}.${zeka.mobil ? '\nŞu an mobil veri ya da kotalı bir ağ kullanıyorsun.' : ''}`);
+    is.textContent = zeka.mobil ? 'Mobil veriyle indir' : 'İndir'; is.disabled = !zeka.uygun || yer; is.onclick = () => { Y.zekaIndir(!!zeka.mobil); pencere(false); setTimeout(window.zekaDurum, 200); };
+  } else { b.textContent = `${gb(zeka.inen || 0)} / ${gb(zeka.toplam)} indi${kalan ? ', ' + kalan : ''}.\nUygulamayı kapatsan da indirme sürer. Bağlantı koparsa kaldığı yerden devam eder.`; is.textContent = 'İndirmeyi iptal et'; is.onclick = () => { Y.zekaIptal(); pencere(false); window.zekaDurum(); }; }
+  if (d !== 'hazir' && d !== 'yok') zekaZaman = setTimeout(window.zekaDurum, 1000);
+  if (d === 'hazir' && once !== 'hazir' && once !== 'yok') { titre(30); if (girdi.value.trim()) listele(); }
+};
+const pencere = ac => { delete $('#zekaIs').dataset.emin; $('#zekaPencere').classList.toggle('acik', ac); };
+$('#zekaAlt').addEventListener('click', () => { window.zekaDurum(); pencere(true); });
+$('#zekaKapat').addEventListener('click', () => pencere(false));
+
+function cevapKapat() { if (cevap && !cevap.bitti) Y?.zekaDurdur(); cevap = null; $('#cevap').hidden = true; $('#cevap').replaceChildren(); }
+function cevapla(soru) {
+  if (cevap && !cevap.bitti && cevap.soru === soru) return; cevapKapat();
+  const p = pasajlar(arama, soru), kart = el('div', 'cevapKart'), yazi = el('div', 'yazi bekle', 'Kitaplar okunuyor'); kart.append(yazi); $('#cevap').replaceChildren(kart); $('#cevap').hidden = false; $('#ana').scrollTo({ top: 0, behavior: 'smooth' });
+  cevap = { no: ++soruNo, soru, p, metin: '', kart, yazi };
+  if (!p.length) { cevap.bitti = true; yazi.classList.remove('bekle'); yazi.textContent = 'Kitaplarda bu sorunun cevabını bulamadım. Soruyu başka kelimelerle dene.'; return; }
+  Y.zekaSor(cevap.no, YONERGE, istem(soru, p));
+}
+function cevapYaz(c, metin) { // [1] atıflarını kaynağa giden düğmeye çevir
+  c.yazi.classList.remove('bekle'); const parca = metin.replace(/\*\*/g, '').split(/(\[\s*\d+(?:\s*,\s*\d+)*\s*\])/);
+  c.yazi.replaceChildren(...parca.map((x, i) => { if (i % 2 === 0) return document.createTextNode(x); const n = +x.match(/\d+/)[0], k = c.p.find(z => z.no === n); if (!k) return document.createTextNode(''); const b = el('button', 'atif', '' + n); b.setAttribute('aria-label', `Kaynak ${n}`); b.onclick = () => c.kart.querySelector(`[data-no="${n}"]`)?.click(); return b; }));
+}
+window.zekaParca = (no, m) => { if (cevap?.no !== no) return; cevap.metin += m; if (!'BULUNAMADI'.startsWith(cevap.metin.trim().slice(0, 10))) cevapYaz(cevap, cevap.metin); };
+window.zekaBitti = (no, hata) => {
+  const c = cevap; if (c?.no !== no) return; c.bitti = true;
+  if (hata && !c.metin) { c.yazi.classList.remove('bekle'); c.yazi.textContent = hata; return; }
+  const d = denetle(c.metin, c.soru, c.p);
+  if (d.bulunamadi) { c.yazi.classList.remove('bekle'); c.yazi.textContent = 'Kitaplarda bu sorunun net cevabını bulamadım. Şu sayfalar ilgili olabilir:'; }
+  else { cevapYaz(c, c.metin.trim()); if (hata) c.kart.append(el('p', 'uyari', hata)); if (d.supheli.length) c.kart.append(el('p', 'uyari', `Cevaptaki ${d.supheli.join(', ')} sayısı kaynak metinde geçmiyor. Aşağıdaki sayfadan kontrol et.`)); }
+  const k = el('div', 'kaynaklar'), goster = d.atif.length ? c.p.filter(x => d.atif.includes(x.no)) : c.p.slice(0, 3);
+  for (const x of goster) {
+    const s = el('button', 'kaynakS'), cv = el('canvas', 'kapak'), t = kapak(x.kitap); s.dataset.no = x.no; cv.width = t.width >> 2; cv.height = t.height >> 2; cv.getContext('2d').drawImage(t, 0, 0, cv.width, cv.height);
+    s.append(el('b', '', '' + x.no), cv, el('span', '', `${x.kitap.ad}, sayfa ${x.yer.si + 1}`)); s.onclick = () => kitapAc({ kitap: x.kitap, yerler: c.p.filter(z => z.kitap === x.kitap).map(z => z.yer) }, s, c.soru, x.yer); k.append(s);
+  }
+  c.kart.append(k); if (!d.bulunamadi) c.kart.append(el('p', 'dipnot', 'Yapay zekâ yanılabilir. Karar vermeden önce kaynak sayfayı oku.'));
+};
+
+// ---- kamera: çek, çerçevele, oku, düzelt, sor ----
+$('#kamera').addEventListener('click', () => { girdi.blur(); Y.fotoCek(); });
+let kutu = [.05, .05, .95, .95], alan;
+const kutuCiz = () => { const k = $('#kutu').style; k.left = alan.x + kutu[0] * alan.w + 'px'; k.top = alan.y + kutu[1] * alan.h + 'px'; k.width = (kutu[2] - kutu[0]) * alan.w + 'px'; k.height = (kutu[3] - kutu[1]) * alan.h + 'px'; };
+const adim = m => { $('#kirpAdim').hidden = m; $('#metinAdim').hidden = !m; $('#kirpHata').textContent = ''; };
+function kirpAc() {
+  $('#kirpEkran').hidden = false; adim(false); $('#kirpOku').disabled = false; const f = $('#kirpFoto');
+  f.onload = () => { const K = $('#kirpAlan').getBoundingClientRect(), o = Math.min(K.width / f.naturalWidth, K.height / f.naturalHeight), w = f.naturalWidth * o, h = f.naturalHeight * o; alan = { x: (K.width - w) / 2, y: (K.height - h) / 2, w, h }; kutu = [.05, .05, .95, .95]; kutuCiz(); };
+  f.src = 'foto.jpg?' + Date.now();
+}
+window.fotoGeldi = () => { if (document.body.dataset.ekran === 'ana' && Y.fotoBekliyor()) kirpAc(); };
+window.fotoHata = m => { $('#kirpEkran').hidden = false; $('#kirpHata').textContent = m; $('#kirpOku').disabled = false; };
+{ let tut; const K = $('#kutu');
+  K.addEventListener('pointerdown', e => { K.setPointerCapture(e.pointerId); tut = { k: e.target.dataset.k || 'hepsi', x: e.clientX, y: e.clientY, b: [...kutu] }; });
+  K.addEventListener('pointermove', e => { if (!tut) return; const dx = (e.clientX - tut.x) / alan.w, dy = (e.clientY - tut.y) / alan.h, b = tut.b, s = (v, a, z) => Math.max(a, Math.min(z, v)), en = .08;
+    if (tut.k === 'hepsi') { const x = s(dx, -b[0], 1 - b[2]), y = s(dy, -b[1], 1 - b[3]); kutu = [b[0] + x, b[1] + y, b[2] + x, b[3] + y]; }
+    else { if (tut.k.includes('sol')) kutu[0] = s(b[0] + dx, 0, kutu[2] - en); else kutu[2] = s(b[2] + dx, kutu[0] + en, 1); if (tut.k.includes('ust')) kutu[1] = s(b[1] + dy, 0, kutu[3] - en); else kutu[3] = s(b[3] + dy, kutu[1] + en, 1); }
+    kutuCiz(); });
+  for (const o of ['pointerup', 'pointercancel']) K.addEventListener(o, () => { tut = null; }); }
+const kirpKapat = () => { $('#kirpEkran').hidden = true; };
+$('#kirpVazgec').addEventListener('click', kirpKapat); $('#kirpYeni').addEventListener('click', () => Y.fotoCek());
+$('#kirpOku').addEventListener('click', () => { $('#kirpOku').disabled = true; $('#kirpHata').textContent = ''; Y.fotoOku(...kutu); });
+window.fotoMetin = m => { $('#kirpOku').disabled = false; if (m.replace(/\s/g, '').length < 4) { window.fotoHata('Çerçevede yazı bulunamadı. Daha yakından ve aydınlıkta çek.'); return; } adim(true); $('#fotoYazi').value = m; $('#metinTamam').textContent = zeka.durum === 'hazir' ? 'Cevapla' : 'Kitaplarda ara'; };
+$('#metinGeri').addEventListener('click', () => adim(false));
+$('#metinTamam').addEventListener('click', () => { const m = $('#fotoYazi').value.trim(); if (!m) return; kirpKapat(); girdi.value = soruAyir(m).kok; tamSoru = m; clearTimeout(zaman); listele(); if (zeka.durum === 'hazir') cevapla(m); });
+
 // ---- kitap ----
 let kaynak, gezi = null;
 async function kitapAc(r, e, q, yer) {
-  if (acikKitap || okur.mesgul) return; const c = e.querySelector('.kapak'), rect = c.getBoundingClientRect(); girdi.blur();
+  if (acikKitap || okur.mesgul) return; if (cevap && !cevap.bitti) cevapKapat(); const c = e.querySelector('.kapak'), rect = c.getBoundingClientRect(); girdi.blur();
   acikKitap = r.kitap; kaynak = c; const icerik = !!yer;
   gezi = icerik ? { q: q.trim(), liste: [...r.yerler].sort((a, b) => a.si - b.si), i: 0 } : null;
   if (gezi) gezi.i = gezi.liste.indexOf(yer);
@@ -132,6 +218,6 @@ $('#gDugme').addEventListener('click', () => { if (!window.Yerel) { location.hre
 window.indirme = y => { $('#gDugme').textContent = `İndiriliyor %${y}`; $('#gDugme').style.setProperty('--i', y + '%'); };
 window.indirmeBitti = h => { $('#gDugme').disabled = false; $('#gDugme').style.setProperty('--i', '0%'); $('#gDugme').textContent = h ? 'Yeniden dene' : 'Kur'; if (h) $('#gNot').textContent = h; };
 window.kenar = (u, a) => { kok.style.setProperty('--ust', u + 'px'); kok.style.setProperty('--alt', a + 'px'); };
-window.geriBas = () => { if ($('#guncelleme').classList.contains('acik')) { $('#guncelleme').classList.remove('acik'); return true; } if (acikKitap) { kitapKapat(); return true; } if (document.body.dataset.ekran === 'ana' && girdi.value) { girdi.value = ''; girdi.blur(); listele(); return true; } return false; };
-window.__uyg = { get okur() { return okur; }, kitapAc, get arama() { return arama; } };
+window.geriBas = () => { if (!$('#kirpEkran').hidden) { if (!$('#metinAdim').hidden) adim(false); else kirpKapat(); return true; } if ($('#zekaPencere').classList.contains('acik')) { pencere(false); return true; } if ($('#guncelleme').classList.contains('acik')) { $('#guncelleme').classList.remove('acik'); return true; } if (acikKitap) { kitapKapat(); return true; } if (document.body.dataset.ekran === 'ana' && girdi.value) { girdi.value = ''; girdi.blur(); listele(); return true; } return false; };
+window.__uyg = { anaEkran, cevapla, kirpAc, get cevap() { return cevap; }, get zeka() { return zeka; }, get okur() { return okur; }, kitapAc, get arama() { return arama; } };
 basla();

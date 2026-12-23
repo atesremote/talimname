@@ -1,0 +1,86 @@
+name: Deneme
+# main dışındaki dallarda: APK derlenir, gerçek modele soru sorulur, sanal telefonda denenir.
+on:
+  push: { branches-ignore: [main, deneme-sonuc] }
+permissions: { contents: write }
+concurrency: { group: "deneme-${{ github.ref }}", cancel-in-progress: true }
+env: { MODEL: "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/6e5c4f1e395deb959c494953478fa5cec4b8008f/gemma-4-E2B-it.litertlm" }
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.13" }
+      - run: npm ci && npm run build && npm test
+      - name: Derle
+        env: { ANAHTAR_B64: "${{ secrets.ANAHTAR_B64 }}", ANAHTAR_SIFRE: "${{ secrets.ANAHTAR_SIFRE }}" }
+        run: |
+          mkdir -p sonuc
+          if [ -n "$ANAHTAR_B64" ]; then echo "$ANAHTAR_B64" | base64 -d > "$RUNNER_TEMP/t.keystore"; export ANAHTAR="$RUNNER_TEMP/t.keystore"; else echo "IMZA GIZLI DEGERI YOK" > sonuc/imza.txt; fi
+          set -o pipefail
+          gradle --no-daemon :android:assembleRelease :android:assembleDebug 2>&1 | tee tam.txt | tail -60 || { grep -nE 'error:|FAILED|What went wrong|e: |> ' tam.txt | head -80 > sonuc/derleme-hata.txt; tail -60 tam.txt >> sonuc/derleme-hata.txt; exit 1; }
+          A=$(ls android/build/outputs/apk/release/*.apk)
+          ls -la android/build/outputs/apk/*/*.apk > sonuc/apk.txt
+          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -1)/apksigner verify --print-certs "$A" | grep SHA-256 >> sonuc/apk.txt
+          unzip -l "$A" | grep -E '\.so|dex' >> sonuc/apk.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: sonuc-apk, path: sonuc }
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: "android/build/outputs/apk/*/*.apk" }
+  model:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          pip install -q litert-lm; mkdir -p sonuc
+          curl -sSL -o /tmp/m.litertlm "$MODEL"; sha256sum /tmp/m.litertlm > sonuc/model.txt; stat -c %s /tmp/m.litertlm >> sonuc/model.txt
+          npm ci && node araclar/zeka_istemleri.mjs > /tmp/i.json
+          python araclar/model_testi.py /tmp/m.litertlm /tmp/i.json sonuc/model.md 2> /tmp/hata.txt || { tail -40 /tmp/hata.txt > sonuc/model-hata.txt; exit 1; }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: sonuc-model, path: sonuc }
+  telefon:
+    needs: apk
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk, path: apk }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost; pip install -q websocket-client --break-system-packages
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          ram-size: 8192M
+          disk-size: 12G
+          cores: 4
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated
+          script: |
+            adb install apk/debug/android-debug.apk
+            python3 araclar/emulator_testi.py sonuc araclar/ornek-soru.jpg
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: sonuc-telefon, path: sonuc }
+  rapor:
+    needs: [apk, model, telefon]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "sonuc-*", merge-multiple: true, path: s }
+      - env: { T: "${{ github.token }}" }
+        run: |
+          cd s; echo "${{ github.sha }} apk=${{ needs.apk.result }} model=${{ needs.model.result }} telefon=${{ needs.telefon.result }}" > ozet.txt
+          git init -q -b deneme-sonuc; git config user.name bot; git config user.email bot@users.noreply.github.com; git add -A; git commit -qm "Deneme sonucu"
+          git push -qf "https://x-access-token:$T@github.com/${{ github.repository }}" deneme-sonuc

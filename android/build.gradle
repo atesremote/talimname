@@ -1,0 +1,38 @@
+plugins { id 'com.android.application' version '8.11.1' }
+
+def surum = new groovy.json.JsonSlurper().parse(rootProject.file('package.json')).version as String
+def s = surum.tokenize('.')*.toInteger()
+
+android {
+    namespace 'com.atesremote.talimname'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.atesremote.talimname'
+        minSdk 24
+        targetSdk 34
+        versionCode s[0] * 10000 + s[1] * 100 + s[2]
+        versionName surum
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    sourceSets { main { manifest.srcFile 'AndroidManifest.xml'; java.srcDirs = ['src']; res.srcDirs = ['res']; assets.srcDirs = ['../web'] } }
+    androidResources { noCompress 'webp', 'ogg', 'woff2' }
+    signingConfigs {
+        yayin {
+            if (System.getenv('ANAHTAR')) {
+                storeFile file(System.getenv('ANAHTAR')); storePassword System.getenv('ANAHTAR_SIFRE')
+                keyAlias 'talimname'; keyPassword System.getenv('ANAHTAR_SIFRE')
+            }
+        }
+    }
+    buildTypes {
+        debug { ndk { abiFilters 'x86_64' } } // yalnızca sanal telefonda deneme için
+        release { minifyEnabled false; signingConfig System.getenv('ANAHTAR') ? signingConfigs.yayin : signingConfigs.debug }
+    }
+    lint { checkReleaseBuilds false }
+}
+
+dependencies {
+    implementation 'com.google.ai.edge.litertlm:litertlm-android:0.19.1' // yerel yapay zekâ
+    implementation 'com.google.mlkit:text-recognition:16.0.1'           // fotoğraftan yazı okuma (cihazda)
+}

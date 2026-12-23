@@ -1,10 +1,10 @@
 {
  "name": "talimname",
- "version": "1.0.1",
+ "version": "1.1.0",
  "private": true,
  "type": "module",
  "scripts": {
-  "build": "esbuild src/uygulama.js --bundle --minify --format=esm --target=chrome80 --outfile=web/uygulama.js",
+  "build": "esbuild src/uygulama.js --bundle --minify --format=esm --target=chrome80 --define:__SURUM__='\"'$npm_package_version'\"' --outfile=web/uygulama.js",
   "test": "node araclar/arama_testi.mjs"
  },
  "dependencies": {

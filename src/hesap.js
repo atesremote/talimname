@@ -1,5 +1,5 @@
 // Giriş (GitHub Gist) ve güncelleme (GitHub Releases)
-export const SURUM = '1.0.1';
+export const SURUM = __SURUM__;
 let ayar;
 export const ayarYukle = async () => ayar ||= await (await fetch('config.json')).json();
 const oku = (a, y = null) => { try { return JSON.parse(localStorage.getItem(a)) ?? y; } catch (e) { return y; } };

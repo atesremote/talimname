@@ -25,10 +25,13 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
       <input id="ara" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Kitap adı ya da bir cümle" aria-label="Talimname ara">
       <button type="button" id="temizle" hidden aria-label="Aramayı temizle"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <button type="button" id="kamera" hidden aria-label="Sorunun fotoğrafını çek"><svg viewBox="0 0 24 24"><path d="M4 8h3.2L9 5h6l1.8 3H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
     </form>
   </div>
   <p id="duzeltme" aria-live="polite"></p>
+  <section id="cevap" hidden aria-live="polite"></section>
   <div id="sonuc"></div>
+  <button id="zekaAlt" hidden><span id="zekaYazi"></span><i></i></button>
 </main>
 <canvas id="tuval" hidden></canvas>
 <header id="okurUst"><button id="geri" aria-label="Kitabı kapat"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><span id="okurAd"></span></header>
@@ -36,6 +39,15 @@
   <div id="gezi" hidden><button id="onceki" aria-label="Önceki eşleşme"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button><span id="geziYazi"></span><button id="sonraki" aria-label="Sonraki eşleşme"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
   <div class="cubuk"><input id="kaydir" type="range" min="1" value="1" aria-label="Sayfa"><span id="sayfaNo"></span></div>
 </footer>
+<section id="kirpEkran" hidden>
+  <div id="kirpAdim"><h2>Soruyu çerçeveye al</h2>
+    <div id="kirpAlan"><img id="kirpFoto" alt="Çekilen fotoğraf"><div id="kutu"><b data-k="sol ust"></b><b data-k="sag ust"></b><b data-k="sol alt"></b><b data-k="sag alt"></b></div></div>
+    <div class="dugmeler"><button id="kirpVazgec">Vazgeç</button><button id="kirpYeni">Yeniden çek</button><button id="kirpOku" class="altin">Yazıyı oku</button></div></div>
+  <div id="metinAdim" hidden><h2>Okunan soru</h2><p>Yanlış okunan yer varsa düzelt.</p><textarea id="fotoYazi" spellcheck="false" aria-label="Okunan soru"></textarea>
+    <div class="dugmeler"><button id="metinGeri">Geri</button><button id="metinTamam" class="altin"></button></div></div>
+  <p id="kirpHata" role="alert"></p>
+</section>
+<aside id="zekaPencere"><h2>Yapay zekâ</h2><p id="zekaBilgi"></p><div class="dugmeler"><button id="zekaKapat">Kapat</button><button id="zekaIs" class="altin"></button></div></aside>
 <aside id="guncelleme"><h2 id="gSurum"></h2><p id="gNot"></p><div><button id="gSonra">Sonra</button><button id="gDugme">Güncelle</button></div></aside>
 <script type="module" src="uygulama.js"></script>
 </body></html>
