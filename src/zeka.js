@@ -7,10 +7,11 @@ Kurallar:
 - Süre, sayı, ceza ve madde numaralarını kaynakta yazdığı gibi aktar. Hesap yapma.
 - Her cümlenin sonuna dayandığı kaynağın numarasını köşeli ayraçla yaz: [1]
 - Türkçe, sade ve kısa yaz.
-- Kaynaklarda cevap yoksa yalnızca şunu yaz: BULUNAMADI
+- Kaynaklar sorudan farklı bir şey anlatıyorsa ya da sorulan bilgi içlerinde açıkça yazmıyorsa yalnızca şunu yaz: BULUNAMADI
+- Kaynaklar birbiriyle çelişirse [1] numaralı kaynağı esas al.
 `;
 export const yonerge = soru => TEMEL + (soruAyir(soru).sik
-  ? `- Soru çoktan seçmeli. Önce kaynağın bu konuda ne dediğini bir cümleyle yaz. Sonra her şıkkı bu cümleyle karşılaştır ve anlamı en yakın olanı seç.
+  ? `- Soru çoktan seçmeli. Önce kaynağın bu konuda ne dediğini bir cümleyle yaz. Şıkları tek tek açıklama. Anlamı bu cümleye en yakın şıkkı seç.
 - Son satıra yalnızca doğru şıkkın harfini şu biçimde yaz: Cevap: (harf)`
   : `- Doğrudan sorunun cevabıyla başla. En çok üç kısa cümle yaz.`);
 
@@ -27,14 +28,14 @@ export function pasajlar(arama, soru, adet = 4) {
   const { kok, sik } = soruAyir(soru), aday = new Map();
   const ekle = (q, kat) => { for (const r of arama.ara(q + ' ').sonuc) r.yerler.slice(0, 5).forEach((y, i) => {
     const an = r.kitap.id + y.si, p = (y.puan - i * .015) * kat, e = aday.get(an);
-    if (!e || e.puan < p) aday.set(an, { kitap: r.kitap, yer: y, puan: p }); }); };
+    if (!e) aday.set(an, { kitap: r.kitap, yer: y, puan: p }); else if (e.puan < p) e.puan = p; }); }; // yeri hep soru kökü belirler
   ekle(kok, 1);
-  if (sik) for (const s of sik.split(/\n|\s(?=\(?[B-Eb-e]\s?[)]\s)/).slice(0, 5)) { const t = s.replace(/^\(?[A-Ea-e]\s?[).\-:]\s*/, ''); if (t.length > 3) ekle(kok + ' ' + t, .92); }
+  if (sik) for (const s of sik.split(/\n|\s(?=\(?[B-Eb-e]\s?[)]\s)/).slice(0, 5)) { const t = s.replace(/^\(?[A-Ea-e]\s?[).\-:]\s*/, ''); if (t.length > 3) ekle(kok + ' ' + t, .85); }
   const sirali = [...aday.values()].sort((a, b) => b.puan - a.puan), en = sirali[0]?.puan || 0;
   return sirali.filter(x => x.puan > .3 && x.puan > en * .55).slice(0, adet).map((x, i) => {
     const ham = x.kitap.metin[x.yer.si].split(' '), ilk = x.yer.isaret[0] ?? 0;
-    let a = Math.max(0, ilk - 45);
-    for (let j = ilk; j > a; j--) if (/^madde$/i.test(ham[j]) || /^MADDE$/.test(ham[j])) { a = j; break; } // maddenin başından al
+    let a = Math.max(0, ilk - 40);
+    for (let j = ilk; j > Math.max(-1, ilk - 95); j--) if (/^(madde)$/i.test(ham[j]) && /^\d/.test(ham[j + 1] || '')) { a = j; break; } // maddenin başından al
     let metin = ham.slice(a, a + 165);
     if (metin.length < 120 && x.kitap.metin[x.yer.si + 1]) metin = metin.concat(x.kitap.metin[x.yer.si + 1].split(' ').slice(0, 165 - metin.length));
     return { ...x, no: i + 1, metin: metin.join(' ').replace(/[●•]+/g, ' ').replace(/([-_.])\1{4,}/g, ' ').replace(/\s+/g, ' ') };

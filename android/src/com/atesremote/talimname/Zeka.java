@@ -9,6 +9,7 @@ import android.net.ConnectivityManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.StatFs;
+import android.util.Log;
 import com.google.ai.edge.litertlm.Backend;
 import com.google.ai.edge.litertlm.Contents;
 import com.google.ai.edge.litertlm.Conversation;
@@ -47,6 +48,7 @@ class Zeka {
     private volatile Conversation sohbet;
     private volatile int sira;
     private volatile int dogrulama = -1;
+    private boolean ekranKarti;
 
     Zeka(Context c, Bildir b) {
         this.c = c; this.b = b;
@@ -150,11 +152,11 @@ class Zeka {
         if (!p.getBoolean("gpuYok", false)) {
             p.edit().putBoolean("gpuDeneniyor", true).commit();
             Engine e = null;
-            try { e = new Engine(ayar(new Backend.GPU())); e.initialize(); motor = e; return; }
+            try { e = new Engine(ayar(new Backend.GPU())); e.initialize(); motor = e; ekranKarti = true; return; }
             catch (Throwable t) { kapatSessiz(e); p.edit().putBoolean("gpuYok", true).putBoolean("gpuDeneniyor", false).commit(); }
         }
         Engine e = new Engine(ayar(new Backend.CPU(null, null)));
-        e.initialize(); motor = e;
+        e.initialize(); motor = e; ekranKarti = false;
     }
     private EngineConfig ayar(Backend a) { return new EngineConfig(model().getPath(), a, null, null, 4096, null, c.getCacheDir().getPath()); }
     private static void kapatSessiz(AutoCloseable x) { try { if (x != null) x.close(); } catch (Throwable ignored) { } }
@@ -172,26 +174,36 @@ class Zeka {
         is.execute(new Runnable() { @Override public void run() {
             if (benim != sira) return;
             if (!hazir()) { bitti(no, "Yapay zekâ bu telefonda hazır değil."); return; }
-            final Object kilit = new Object(); final boolean[] son = {false}; final Throwable[] hata = {null};
-            Conversation s = null;
-            try {
-                ac();
+            for (int deneme = 0; deneme < 2; deneme++) {
+                final Object kilit = new Object(); final boolean[] son = {false}, basladi = {false}; final Throwable[] hata = {null};
+                Conversation s = null;
+                try {
+                    ac();
+                    if (benim != sira) return;
+                    s = motor.createConversation(new ConversationConfig(Contents.Companion.of(yonerge), Collections.<Message>emptyList(),
+                            Collections.<ToolProvider>emptyList(), new SamplerConfig(1, 1.0, 0.0, 0)));
+                    sohbet = s;
+                    s.sendMessageAsync(istem, new MessageCallback() {
+                        @Override public void onMessage(Message m) {
+                            if (!basladi[0]) { basladi[0] = true; p.edit().putBoolean("gpuDeneniyor", false).apply(); }
+                            if (benim == sira) b.js("zekaParca(" + no + "," + JSONObject.quote(m.toString()) + ")");
+                        }
+                        @Override public void onDone() { synchronized (kilit) { son[0] = true; kilit.notifyAll(); } }
+                        @Override public void onError(Throwable t) { synchronized (kilit) { hata[0] = t; son[0] = true; kilit.notifyAll(); } }
+                    });
+                    synchronized (kilit) { while (!son[0]) kilit.wait(); }
+                } catch (Throwable t) { hata[0] = t; }
+                finally { if (sohbet == s) sohbet = null; kapatSessiz(s); }
+                if (hata[0] != null) Log.w("Talimname", "Cevap üretilemedi, ekran kartı: " + ekranKarti, hata[0]);
                 if (benim != sira) return;
-                s = motor.createConversation(new ConversationConfig(Contents.Companion.of(yonerge), Collections.<Message>emptyList(),
-                        Collections.<ToolProvider>emptyList(), new SamplerConfig(1, 1.0, 0.0, 0)));
-                sohbet = s;
-                s.sendMessageAsync(istem, new MessageCallback() {
-                    @Override public void onMessage(Message m) { if (benim == sira) b.js("zekaParca(" + no + "," + JSONObject.quote(m.toString()) + ")"); }
-                    @Override public void onDone() { synchronized (kilit) { son[0] = true; kilit.notifyAll(); } }
-                    @Override public void onError(Throwable t) { synchronized (kilit) { hata[0] = t; son[0] = true; kilit.notifyAll(); } }
-                });
-                synchronized (kilit) { while (!son[0]) kilit.wait(); }
-                if (p.getBoolean("gpuDeneniyor", false)) p.edit().putBoolean("gpuDeneniyor", false).apply();
-                if (benim == sira) bitti(no, hata[0] == null ? null : "Cevap yarıda kaldı. Yeniden dene.");
-            } catch (Throwable t) {
+                if (hata[0] == null) { bitti(no, null); return; }
+                if (!basladi[0] && ekranKarti) { // sürücü modeli açtı ama çalıştıramadı: işlemciyle baştan dene
+                    p.edit().putBoolean("gpuYok", true).putBoolean("gpuDeneniyor", false).commit(); kapat(); continue;
+                }
                 kapat();
-                if (benim == sira) bitti(no, "Yapay zekâ başlatılamadı. Diğer uygulamaları kapatıp yeniden dene.");
-            } finally { if (sohbet == s) sohbet = null; kapatSessiz(s); }
+                bitti(no, basladi[0] ? "Cevap yarıda kaldı. Yeniden dene." : "Yapay zekâ başlatılamadı. Diğer uygulamaları kapatıp yeniden dene.");
+                return;
+            }
         } });
     }
     private void bitti(int no, String hata) { b.js("zekaBitti(" + no + "," + (hata == null ? "null" : JSONObject.quote(hata)) + ")"); }

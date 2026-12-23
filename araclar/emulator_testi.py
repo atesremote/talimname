@@ -62,4 +62,4 @@ except BaseException:
     import traceback; yaz(traceback.format_exc()); ekran('hata'); raise
 finally:
     lg = adb("logcat", "-d").stdout.decode(errors="replace").splitlines()
-    open(f"{D}/logcat.txt", "w").write("\n".join([x for x in lg if any(k in x for k in ("AndroidRuntime", "FATAL", "talimname", "litert", "LiteRt", "chromium", "DownloadManager"))][-250:])); L.close()
+    open(f"{D}/logcat.txt", "w").write("\n".join([x for x in lg if any(k in x for k in ("AndroidRuntime", "FATAL", "litert", "LiteRt", "chromium", "Talimname"))][-400:])); L.close()
