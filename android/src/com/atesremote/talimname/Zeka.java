@@ -61,15 +61,20 @@ class Zeka {
     private File model() { return new File(klasor(), "gemma-4-e2b.litertlm"); }
     private boolean hazir() { return klasor() != null && p.getBoolean("dogrulandi", false) && model().length() == BOYUT; }
 
+    private long ram() {
+        ActivityManager.MemoryInfo m = new ActivityManager.MemoryInfo();
+        ((ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE)).getMemoryInfo(m);
+        return m.totalMem / 1048576;
+    }
+
     /** Arayüzün saniyede bir okuduğu durum. */
     String durum() {
         JSONObject j = new JSONObject();
         try {
-            ActivityManager.MemoryInfo m = new ActivityManager.MemoryInfo();
-            ((ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE)).getMemoryInfo(m);
+            long ram = ram();
             j.put("toplam", BOYUT);
-            j.put("ram", m.totalMem / 1048576);
-            j.put("uygun", Build.SUPPORTED_64_BIT_ABIS.length > 0 && m.totalMem / 1048576 >= EN_AZ_RAM_MB && klasor() != null);
+            j.put("ram", ram);
+            j.put("uygun", Build.SUPPORTED_64_BIT_ABIS.length > 0 && ram >= EN_AZ_RAM_MB && klasor() != null);
             j.put("bos", klasor() == null ? 0 : new StatFs(klasor().getPath()).getAvailableBytes());
             j.put("mobil", ((ConnectivityManager) c.getSystemService(Context.CONNECTIVITY_SERVICE)).isActiveNetworkMetered());
             if (hazir()) { j.put("durum", "hazir"); return j.toString(); }
@@ -170,7 +175,7 @@ class Zeka {
         final Engine m = motor; motor = null; ekranKarti = false;
         Thread t = new Thread(new Runnable() { @Override public void run() { kapatSessiz(m); } }); t.setDaemon(true); t.start();
     }
-    private EngineConfig ayar(Backend a) { return new EngineConfig(model().getPath(), a, null, null, 4096, null, c.getCacheDir().getPath()); }
+    private EngineConfig ayar(Backend a) { return new EngineConfig(model().getPath(), a, null, null, ram() > 11000 ? 8192 : 4096, null, c.getCacheDir().getPath()); }
     private static void kapatSessiz(AutoCloseable x) { try { if (x != null) x.close(); } catch (Throwable ignored) { } }
     private void kapat() { Conversation s = sohbet; sohbet = null; kapatSessiz(s); kapatSessiz(motor); motor = null; }
 

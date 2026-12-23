@@ -3,7 +3,7 @@ import { kapak } from './kapak.js';
 import { Okuyucu } from './okuyucu.js';
 import { sesHazirla, titre } from './ses.js';
 import * as H from './hesap.js';
-import { yonerge, soruAyir, pasajlar, istem, denetle, sadelestir, eskiyebilir } from './zeka.js';
+import { yonerge, ARAMA_YONERGE, ifadeler, soruAyir, pasajlar, istem, denetle, sadelestir, eskiyebilir } from './zeka.js';
 
 const $ = s => document.querySelector(s), el = (t, c, m) => { const e = document.createElement(t); if (c) e.className = c; if (m != null) e.textContent = m; return e; };
 const kok = document.documentElement;
@@ -124,18 +124,23 @@ $('#zekaKapat').addEventListener('click', () => pencere(false));
 function cevapKapat() { if (cevap && !cevap.bitti) Y?.zekaDurdur(); cevap = null; $('#cevap').hidden = true; $('#cevap').replaceChildren(); }
 function cevapla(soru) {
   if (cevap && !cevap.bitti && cevap.soru === soru) return; cevapKapat();
-  const p = pasajlar(arama, soru), kart = el('div', 'cevapKart'), yazi = el('div', 'yazi bekle', 'Kitaplar okunuyor'); kart.append(yazi); $('#cevap').replaceChildren(kart); $('#cevap').hidden = false; $('#ana').scrollTo({ top: 0, behavior: 'smooth' });
-  cevap = { no: ++soruNo, soru, p, metin: '', kart, yazi };
-  if (!p.length) { cevap.bitti = true; yazi.classList.remove('bekle'); yazi.textContent = 'Kitaplarda bu sorunun cevabını bulamadım. Soruyu başka kelimelerle dene.'; return; }
-  Y.zekaSor(cevap.no, yonerge(soru), istem(soru, p));
+  const kart = el('div', 'cevapKart'), yazi = el('div', 'yazi bekle', 'Soru inceleniyor'); kart.append(yazi); $('#cevap').replaceChildren(kart); $('#cevap').hidden = false; $('#ana').scrollTo({ top: 0, behavior: 'smooth' });
+  cevap = { no: ++soruNo, soru, p: [], metin: '', kart, yazi, asama: 1 };
+  Y.zekaSor(cevap.no, ARAMA_YONERGE, soru.trim().slice(0, 1200));
+}
+function kitaplariOku(c) { // 2. aşama: bulunan sayfaları oku ve çöz
+  const bol = zeka.ram > 11000; c.p = pasajlar(arama, c.soru, ifadeler(c.metin), bol ? { adet: 7, kelime: 230 } : { adet: 4, kelime: 165 }); c.metin = ''; c.asama = 2;
+  if (!c.p.length) { c.bitti = true; c.yazi.classList.remove('bekle'); c.yazi.textContent = 'Kitaplarda bu konuyu bulamadım. Soruyu başka kelimelerle dene.'; return; }
+  const ad = [...new Set(c.p.map(x => x.kitap.ad))]; c.yazi.textContent = `${c.p.length} sayfa okunuyor: ${ad.slice(0, 3).join(', ')}${ad.length > 3 ? ' ve diğerleri' : ''}`;
+  c.no = ++soruNo; Y.zekaSor(c.no, yonerge(c.soru), istem(c.soru, c.p));
 }
 function cevapYaz(c, metin) { // [1] atıflarını kaynağa giden düğmeye çevir
   c.yazi.classList.remove('bekle'); const parca = metin.replace(/\*\*/g, '').split(/(\[\s*\d+(?:\s*,\s*\d+)*\s*\])/);
   c.yazi.replaceChildren(...parca.map((x, i) => { if (i % 2 === 0) return document.createTextNode(x); const n = +x.match(/\d+/)[0], k = c.p.find(z => z.no === n); if (!k) return document.createTextNode(''); const b = el('button', 'atif', '' + n); b.setAttribute('aria-label', `Kaynak ${n}`); b.onclick = () => c.kart.querySelector(`[data-no="${n}"]`)?.click(); return b; }));
 }
-window.zekaParca = (no, m) => { if (cevap?.no !== no) return; cevap.metin += m; if (!'BULUNAMADI'.startsWith(cevap.metin.trim().slice(0, 10))) cevapYaz(cevap, cevap.metin); };
+window.zekaParca = (no, m) => { if (cevap?.no !== no) return; cevap.metin += m; if (cevap.asama === 2 && !'BULUNAMADI'.startsWith(cevap.metin.trim().slice(0, 10))) cevapYaz(cevap, cevap.metin); };
 window.zekaBitti = (no, hata) => {
-  const c = cevap; if (c?.no !== no) return; c.bitti = true;
+  const c = cevap; if (c?.no !== no) return; if (c.asama === 1 && !hata) { kitaplariOku(c); return; } c.bitti = true;
   if (hata && !c.metin) { c.yazi.classList.remove('bekle'); c.yazi.textContent = hata; return; }
   const d = denetle(c.metin, c.soru, c.p);
   if (d.bulunamadi) { c.yazi.classList.remove('bekle'); c.yazi.textContent = 'Kitaplarda bu sorunun net cevabını bulamadım. Şu sayfalar ilgili olabilir:'; }
@@ -206,18 +211,19 @@ $('#onceki').addEventListener('click', () => gez(-1)); $('#sonraki').addEventLis
 addEventListener('keydown', e => { if (!acikKitap) return; if (e.key === 'ArrowRight') okur.cevir(1); if (e.key === 'ArrowLeft') okur.cevir(-1); if (e.key === 'Escape') kitapKapat(); });
 
 // ---- güncelleme ----
-let bekleyen;
+let bekleyen, sonBakis = 0;
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !bekleyen && Date.now() - sonBakis > 36e5) guncelleBak(); }); // uygulama açık bırakılsa da saatte bir
 async function guncelleBak() {
+  sonBakis = Date.now();
   const g = await H.guncellemeVar(); if (!g) return false; bekleyen = g;
-  $('#gSurum').textContent = `Sürüm ${g.surum} hazır`; $('#gNot').textContent = g.not || 'Yeni sürümü indirip kurabilirsin.'; $('#gDugme').textContent = `Güncelle (${(g.boyut / 1048576).toFixed(0)} MB)`; $('#gDugme').disabled = false;
-  $('#guncelleme').classList.add('acik'); return true;
+  $('#gSurum').textContent = `Güncelleme gerekiyor`; $('#gNot').textContent = `Devam etmek için ${g.surum} sürümünü kur.\n\n${g.not}`.trim(); $('#gDugme').textContent = `Güncelle (${(g.boyut / 1048576).toFixed(0)} MB)`; $('#gDugme').disabled = false;
+  $('#guncelleme').classList.add('acik'); document.body.classList.add('zorunlu'); document.activeElement?.blur(); if (cevap && !cevap.bitti) cevapKapat(); return true;
 }
-$('#gSonra').addEventListener('click', () => $('#guncelleme').classList.remove('acik'));
 $('#gDugme').addEventListener('click', () => { if (!window.Yerel) { location.href = bekleyen.url; return; } $('#gDugme').disabled = true; $('#gDugme').textContent = 'İndiriliyor'; window.Yerel.guncelle(bekleyen.url); });
 // Android tarafının çağırdığı işlevler
 window.indirme = y => { $('#gDugme').textContent = `İndiriliyor %${y}`; $('#gDugme').style.setProperty('--i', y + '%'); };
 window.indirmeBitti = h => { $('#gDugme').disabled = false; $('#gDugme').style.setProperty('--i', '0%'); $('#gDugme').textContent = h ? 'Yeniden dene' : 'Kur'; if (h) $('#gNot').textContent = h; };
-window.kenar = (u, a) => { kok.style.setProperty('--ust', u + 'px'); kok.style.setProperty('--alt', a + 'px'); };
-window.geriBas = () => { if (!$('#kirpEkran').hidden) { if (!$('#metinAdim').hidden) adim(false); else kirpKapat(); return true; } if ($('#zekaPencere').classList.contains('acik')) { pencere(false); return true; } if ($('#guncelleme').classList.contains('acik')) { $('#guncelleme').classList.remove('acik'); return true; } if (acikKitap) { kitapKapat(); return true; } if (document.body.dataset.ekran === 'ana' && girdi.value) { girdi.value = ''; girdi.blur(); listele(); return true; } return false; };
+window.kenar = (u, a) => { document.body.classList.toggle('klavye', a > 140); kok.style.setProperty('--ust', u + 'px'); kok.style.setProperty('--alt', a + 'px'); };
+window.geriBas = () => { if (!$('#kirpEkran').hidden) { if (!$('#metinAdim').hidden) adim(false); else kirpKapat(); return true; } if ($('#zekaPencere').classList.contains('acik')) { pencere(false); return true; } if (document.body.classList.contains('zorunlu')) return false; if (acikKitap) { kitapKapat(); return true; } if (document.body.dataset.ekran === 'ana' && girdi.value) { girdi.value = ''; girdi.blur(); listele(); return true; } return false; };
 window.__uyg = { anaEkran, cevapla, kirpAc, get cevap() { return cevap; }, get zeka() { return zeka; }, get okur() { return okur; }, kitapAc, get arama() { return arama; } };
 basla();

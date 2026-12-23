@@ -6,7 +6,7 @@ const T = [
  // Kitap adı: tam, yarım, hatalı, bitişik
  ['iç hizmet','ic-hizmet-kanunu',null],['ichizmet','ic-hizmet-kanunu',null],['ic hizmt kanun','ic-hizmet-kanunu',null],['211','ic-hizmet-kanunu',null],
  ['mühimmat','topcu-muhimmati',null],['muhimat','topcu-muhimmati',null],['TAM ATIM','tam-atim-unsurlari',null],['harita cantası','harita-cantasi',null],
- ['haritabilgisi','harita-bilgisi',null],['harita','harita-bilgisi',null],['disiplin','disiplin-kanunu',null],['askeri ceza','askeri-ceza-kanunu',null],['askeri czea kanunu','askeri-ceza-kanunu',null],
+ ['haritabilgisi','ortak-temel-egitim',/harita/i],['harita','harita-cantasi',null],['askeri işaretler','askeri-isaretler',null],['sar56','sar-56',null],['sağlık yeteneği','saglik-yonetmeligi',null],['atış emniyeti','atis-emniyeti',null],['ortak temel sorular','ortak-temel-sorular',null],['disiplin','disiplin-kanunu',null],['askeri ceza','askeri-ceza-kanunu',null],['askeri czea kanunu','askeri-ceza-kanunu',null],
  ['1632','askeri-ceza-kanunu',null],['6413','disiplin-kanunu',null],['926 sayılı kanun','personel-kanunu',null],['personel kanunu','personel-kanunu',null],['izin','izin-yonetmeligi',null],['izin yönetmelği','izin-yonetmeligi',null],
  ['kbrn','kbrn-brosuru',null],['yitp','yitp',null],['sıfırlama','sifirlama-kagitlari',null],['ortak temel','ortak-temel-egitim',null],['atama yönetmeliği','atama-bilgi-notu',null],
  // Kitap + yer
@@ -17,9 +17,9 @@ const T = [
  ['yurt savunması ve caydırıcılık','ic-hizmet-kanunu',null],['ataletsel konumlama sistemi','yitp',/Ataletsel/i],['dönüölçer','yitp',null],['geçirgen olan elbise','kbrn-brosuru',/GEÇİRGEN/i],
  // Soru
  ['asker kimdir','ic-hizmet-kanunu',/Askerlik mükellefiyeti altına/],['üst kime denir','',/Üst/],['emir nedir','ic-hizmet-kanunu',/Emir:/],['amir nedir','ic-hizmet-kanunu',/Amir:/],['disiplin nedir','ic-hizmet-kanunu',/Disiplin:/],
- ['kör tapa ne işe yarar','topcu-muhimmati',/Kör Tapa/i],['harita nedir','harita-bilgisi',/yeryüzünün/],['ggkd nedir','kbrn-brosuru',/GGKD/],['askerler siyasi partiye üye olabilir mi','',/siyas/i],
+ ['kör tapa ne işe yarar','topcu-muhimmati',/Kör Tapa/i],['harita nedir','ortak-temel-egitim',/yeryüzünün/i],['şeker hastalığı askerlik','saglik-yonetmeligi',null],['ggkd nedir','kbrn-brosuru',/GGKD/],['askerler siyasi partiye üye olabilir mi','',/siyas/i],
  // Günlük dil → resmî terim
- ['evlenince kaç gün izin var','izin-yonetmeligi',/evlen/i],['babam öldü kaç gün izin','izin-yonetmeligi',/ölüm|vefat|öl/i],['doğum izni','',/doğum/i],['hasta olursam rapor','izin-yonetmeligi',null],
+ ['evlenince kaç gün izin var','izin-yonetmeligi',/evlen/i],['babam öldü kaç gün izin','izin-yonetmeligi',/ölüm|vefat|öl/i],['doğum izni','',/doğum/i],['hasta olursam rapor','',/rapor/i],
  ['askerden kaçmanın cezası','askeri-ceza-kanunu',/firar|kaç/i],['nöbette uyumak','',/uyu/i],['amirine vurmanın cezası','askeri-ceza-kanunu',/taar?ruz|taaruz|müessir/i],['silahımı kaybettim','',/kaybe/i],['emre itaatsizlik cezası','',/itaatsiz/i],['sarhoş olmak','',/sarhoş|alkol/i],
  ['pusulasız yön bulma','ortak-temel-egitim',/yön|kuzey/i],['kanama nasıl durdurulur','ortak-temel-egitim',/kanama/i],['yaralıya turnike uygulama','ortak-temel-egitim',/turnike/i],['nöbette parola nasıl sorulur','ortak-temel-egitim',/parola/i],
  ['gaz maskesi ne kadar sürede takılır','',/maske/i],['mayın görünce ne yapmalı','ortak-temel-egitim',/mayın|EYP/i],['terfi için gereken süre','personel-kanunu',/terfi|bekleme|yüksel/i],['maaşım ne kadar kesilir','',/ayl|maaş/i],

@@ -77,7 +77,7 @@ def isle(k, tmp):
     if k.get("sayfalar"):
         pngler = [pngler[i - 1] for i in k["sayfalar"]]; katman = [katman[i - 1] for i in k["sayfalar"]]
     def bir(i):
-        ks = [(t, cevir(b)) for t, b in katman[i][2]]
+        ks = [(t, cevir(b)) for t, b in katman[i][2] if x0 <= (b[0] + b[2]) / 2000 <= x1 and y0 <= (b[1] + b[3]) / 2000 <= y1]
         if sum(len(t) for t, _ in ks) < 25:
             ks = ocr(pngler[i])
             yan = pngler[i].with_suffix(".yan.tif")  # yan taranmış sayfadaki damgayı da yakala
@@ -109,16 +109,23 @@ def isle(k, tmp):
         return im.size
     with ThreadPoolExecutor() as ex:
         boy = list(ex.map(yaz, range(len(pngler))))
-    return {"id": k["id"], "ad": k["ad"], "kod": k.get("kod", ""), "diger": k.get("diger", ""), "renk": k["renk"],
+    return {"id": k["id"], "ad": k["ad"], "kod": k.get("kod", ""), "diger": k.get("diger", ""), "renk": k["renk"], **({"soru": True} if k.get("soru") else {}),
             "oran": round(boy[0][0] / boy[0][1], 4), "sayfa": len(pngler),
             "metin": [" ".join(t for t, _ in ks) for ks in kelimeler]}, f"{len(pngler)} sayfa"
 
 def main():
     liste = json.loads((KAYNAK / "kitaplar.json").read_text(encoding="utf-8"))
-    shutil.rmtree(HEDEF, ignore_errors=True); HEDEF.mkdir(parents=True)
+    yalniz = set(sys.argv[1:])  # kitap adı verilirse yalnızca onlar yenilenir
+    eski = {k["id"]: k for k in json.loads((HEDEF / "kitaplik.json").read_text(encoding="utf-8"))} if yalniz else {}
+    if yalniz:
+        for x in yalniz & {k["id"] for k in liste}: shutil.rmtree(HEDEF / x, ignore_errors=True)
+    else: shutil.rmtree(HEDEF, ignore_errors=True)
+    HEDEF.mkdir(parents=True, exist_ok=True)
     sonuc = []
     with tempfile.TemporaryDirectory() as t:
         for k in liste:
+            if yalniz and k["id"] not in yalniz:
+                sonuc.append(eski[k["id"]]); continue
             kitap, not_ = isle(k, Path(t))
             print(("+ " if kitap else "- ") + k["ad"] + ": " + not_)
             if kitap: sonuc.append(kitap)

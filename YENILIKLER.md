@@ -1,3 +1,5 @@
-- Yapay zekâ: ana ekranın altından indir (2,6 GB), sorularını internetsiz ve kaynak sayfasıyla cevaplasın. En az 6 GB RAM gerekir, 8 GB önerilir.
-- Kamera: arama çubuğunun sağındaki düğmeyle sorunun fotoğrafını çek, çerçevele, cevabını al. Yapay zekâyı indirmediysen metni kitaplarda arar.
-- Cevaptaki bir sayı kaynakta geçmiyorsa uygulama seni uyarır.
+- Yapay zekâ artık önce soruyu anlıyor, kitaplarda ilgili sayfaları kendi buluyor, okuyup cevaplıyor.
+- Yeni kitaplar: Sağlık Yeteneği Yönetmeliği, Askeri İşaretler ve Kroki Tekniği, SAR 56 Piyade Tüfeği, Atış Emniyeti Talimatı, Ortak Temel Konular Soruları. Ortak Temel Ferdî Eğitim kitabı 237 sayfaya genişledi.
+- Harita Bilgisi özeti kaldırıldı.
+- Klavye açıkken yapay zekâ düğmesinin arama çubuğunun üstüne binmesi düzeltildi.
+- Bundan sonraki güncellemeler zorunlu.

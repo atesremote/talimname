@@ -290,6 +290,7 @@ export class Arama {
     if (/^[:–-]/.test(sonra) || /:$/.test(sf.ham[y])) p += tanim ? (kapsam > .9 ? .28 : .16) : .05;
     else if (tanim && /^(tabir|terim|deyim|kavram|tanım)/i.test(sonra)) p += kapsam > .9 ? .3 : .16;
     if (tanim && (/\)$/.test(once) || /^(Madde|\d+\.|[–-])$/.test(once))) p += .04;
+    if (tanim && /^\p{Lu}\p{L}*$/u.test(once) && !/^madde$/i.test(once)) p *= .35; // "Ön Emir:" sorulan "emir" değil
     if (tanim && /(denir|denilir|demektir|denilmektedir)/.test(katla(sf.ham.slice(y, y + 28).join(' ')))) p += .05;
     return p;
   }

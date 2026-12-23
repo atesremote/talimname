@@ -35,6 +35,8 @@ try:
     adb("shell", "am", "start", "-n", f"{P}/.AnaEkran"); W = baglan()
     yaz("açılış sn", bekle("window.__uyg&&document.body.dataset.ekran=='giris'", 120)); time.sleep(2); ekran("1-giris")
     js("__uyg.anaEkran()"); time.sleep(2); ekran("2-ana"); yaz("durum", js("Yerel.zekaDurum()"))
+    adb("shell", "settings", "put", "secure", "show_ime_with_hard_keyboard", "1"); r = json.loads(js("JSON.stringify((r=>[r.x+r.width/2,r.y+r.height/2,devicePixelRatio])(document.querySelector('#ara').getBoundingClientRect()))"))
+    adb("shell", "input", "tap", str(int(r[0] * r[2])), str(int(r[1] * r[2]))); time.sleep(4); ekran("2b-klavye"); yaz("klavye", js("document.body.className+' '+getComputedStyle(document.querySelector('#zekaAlt')).visibility+' '+getComputedStyle(document.documentElement).getPropertyValue('--alt')")); adb("shell", "input", "keyevent", "4"); time.sleep(2); ekran("2c-kapali")
     # kamera: yazı okuma
     adb("push", sys.argv[2], "/data/local/tmp/foto.jpg"); adb("shell", "chmod 644 /data/local/tmp/foto.jpg")
     yaz("kopya", adb("shell", f"run-as {P} sh -c 'cat /data/local/tmp/foto.jpg > cache/foto.jpg; ls -la cache/foto.jpg'").stdout.decode())
@@ -52,7 +54,7 @@ try:
         if d["durum"] in ("hazir", "yok"): break
         time.sleep(3)
     js("zekaDurum()"); time.sleep(2); ekran("8-hazir")
-    for i, q in enumerate(["amir kime denir", "babam öldü kaç gün iznim var"]):
+    for i, q in enumerate(["amir kime denir", "kolu kopan arkadaşıma ne yapmalıyım"]):
         js(f"(()=>{{const g=document.querySelector('#ara');g.value={json.dumps(q)};g.dispatchEvent(new Event('input'))}})()"); time.sleep(2)
         if i == 0: ekran("9-sor")
         js("document.querySelector('#araForm').requestSubmit()")
