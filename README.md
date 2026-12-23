@@ -15,19 +15,15 @@ Bir satırı siler ya da şifresini değiştirirsen o kullanıcının oturumu bi
 
 ## 2. Depo ve güncelleme
 
-1. `atesremote/talimname` adında **public** depo aç, bu klasörün içeriğini `main` dalına yükle.
-2. Settings > Secrets and variables > Actions bölümüne iki gizli değer ekle:
-   - `ANAHTAR_B64`: `base64 -w0 talimname.keystore` çıktısı
-   - `ANAHTAR_SIFRE`: `sifre.txt` içeriği
-3. Yeni sürüm için `package.json` içindeki `version` değerini yükselt (`1.0.1` gibi), `YENILIKLER.md` dosyasını yaz, gönder. APK derlenip Releases'a eklenir. Telefonlardaki uygulama açılışta görür ve güncelleme önerir.
+**Kolay yol:** `atesremote/talimname` adında **public** depo aç. Releases > Create a new release, etiket olarak `v1.0.1` yaz, APK'yı sürükle, yayınla. Telefonlardaki daha eski sürümler açılışta görür ve güncelleme önerir. Kaynak kodu yüklemen gerekmez.
 
-Elle yapmak istersen: Releases > Draft a new release, etiket `v1.0.1`, APK'yı ekle, yayınla.
+**Otomatik yol:** Bu klasörü GitHub Desktop ile `main` dalına gönder (tarayıcıdan yükleme bu kadar dosyayı kabul etmez). Settings > Secrets and variables > Actions bölümüne `ANAHTAR_B64` (`base64 -w0 talimname.keystore` çıktısı) ve `ANAHTAR_SIFRE` (`sifre.txt` içeriği) ekle. Sonrasında `package.json` ve `package-lock.json` içindeki `version` yükseltilip gönderilince APK derlenir ve yayınlanır.
 
 `talimname.keystore` kaybolursa eski kurulumlar güncellenemez. Yedekle, depoya yükleme.
 
 ## 3. Kitap ekleme
 
-PDF'i `kaynak/` içine koy, `kaynak/kitaplar.json` dosyasına bir satır ekle, `python3 araclar/kitaplik_olustur.py` çalıştır. Taranmış sayfalar OCR ile aranabilir olur. Sayfalarında gizlilik derecesi (HİZMETE ÖZEL vb.) bulunan belgeler alınmaz.
+PDF'i `kaynak/` içine koy, `kaynak/kitaplar.json` dosyasına bir satır ekle, `python3 araclar/kitaplik_olustur.py` çalıştır. Taranmış sayfalar OCR ile aranabilir olur. Sayfalarında gizlilik derecesi (HİZMETE ÖZEL vb.) ya da dağıtımı sınırlayan "Yayım ve Muhafaza Talimatı" bulunan belgeler alınmaz.
 
 ## Komutlar
 

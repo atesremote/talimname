@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gist satırı oluştur</title>
+<style>body{font:17px/1.5 system-ui;background:#5a0d18;color:#fbf4e3;max-width:480px;margin:auto;padding:32px 24px}input,button,textarea{width:100%;font:inherit;padding:13px;border:0;border-radius:6px;margin:6px 0 16px;box-sizing:border-box}button{background:#e6c56e;color:#3a1a06;font-weight:700}textarea{height:120px;word-break:break-all}</style>
+<h1>Gist satırı oluştur</h1><p>Şifre bu sayfadan dışarı çıkmaz. Çıkan satırı kullanicilar.txt dosyasına yapıştır.</p>
+<label>Kullanıcı adı<input id="a" autocapitalize="none"></label><label>Şifre (en az 10 karakter)<input id="s" type="text" autocapitalize="none"></label>
+<button id="b">Satırı oluştur</button><textarea id="c" readonly aria-label="Gist satırı"></textarea>
+<script>
+const h=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+document.getElementById('b').onclick=async()=>{const a=document.getElementById('a').value.trim(),s=document.getElementById('s').value.trim(),c=document.getElementById('c');
+if(!a||a.includes(':')||s.length<10){c.value='Kullanıcı adı boş olamaz ve : içeremez. Şifre en az 10 karakter olmalı.';return}
+const t=crypto.getRandomValues(new Uint8Array(16)),n=210000,k=await crypto.subtle.importKey('raw',new TextEncoder().encode(s),'PBKDF2',false,['deriveBits']);
+c.value=a+': pbkdf2$'+n+'$'+h(t)+'$'+h(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:t,iterations:n},k,256));c.select()};
+</script></html>

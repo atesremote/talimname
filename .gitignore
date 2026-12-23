@@ -1,0 +1,4 @@
+node_modules/
+cikti/
+*.keystore
+sifre.txt

@@ -1,0 +1,4 @@
+- 10 yeni kitap: Disiplin Kanunu, Askeri Ceza Kanunu, Personel Kanunu, İzin Yönetmeliği, Atama Bilgi Notu, Ortak Temel Ferdî Eğitim, KBRN Broşürü, Harita Bilgisi, YİTP, Sıfırlama Kâğıtları
+- Arama artık günlük dili anlıyor ("askerden kaçmanın cezası", "babam öldü kaç gün izin")
+- "Disiplin kanunu madde 21" yazınca doğrudan o madde açılıyor
+- En iyi sonucun altında cümlenin geçtiği diğer sayfalar listeleniyor

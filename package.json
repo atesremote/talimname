@@ -1,0 +1,16 @@
+{
+ "name": "talimname",
+ "version": "1.0.1",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "build": "esbuild src/uygulama.js --bundle --minify --format=esm --target=chrome80 --outfile=web/uygulama.js",
+  "test": "node araclar/arama_testi.mjs"
+ },
+ "dependencies": {
+  "three": "0.169.0"
+ },
+ "devDependencies": {
+  "esbuild": "0.25.0"
+ }
+}

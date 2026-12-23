@@ -1,0 +1,16 @@
+[
+ {"id":"ic-hizmet-kanunu","dosya":"ic-hizmet-kanunu.pdf","ad":"TSK İç Hizmet Kanunu","kod":"211 sayılı Kanun, 2015 metni","diger":"türk silahlı kuvvetleri iç hizmet kanunu 211","renk":"#46502b"},
+ {"id":"disiplin-kanunu","dosya":"disiplin-kanunu.pdf","ad":"TSK Disiplin Kanunu","kod":"6413 sayılı Kanun, 2020 metni","diger":"türk silahlı kuvvetleri disiplin kanunu 6413","renk":"#3b2a4d"},
+ {"id":"askeri-ceza-kanunu","dosya":"askeri-ceza-kanunu.pdf","ad":"Askeri Ceza Kanunu","kod":"1632 sayılı Kanun, 2015 metni","diger":"1632 ceza kanunu","renk":"#2b2b2e"},
+ {"id":"personel-kanunu","dosya":"personel-kanunu.pdf","ad":"TSK Personel Kanunu","kod":"926 sayılı Kanun, 2017 metni","diger":"türk silahlı kuvvetleri personel kanunu 926","renk":"#24485c"},
+ {"id":"izin-yonetmeligi","dosya":"izin-yonetmeligi.pdf","ad":"TSK İzin Yönetmeliği","kod":"Yönetmelik, 2018 metni","diger":"türk silahlı kuvvetleri izin yönetmeliği","renk":"#7a4a1e"},
+ {"id":"atama-bilgi-notu","dosya":"atama-bilgi-notu.pdf","ad":"Atama Yönetmeliği Bilgi Notu","kod":"Nisan 2026 değişikliği","diger":"subay astsubay atama yönetmeliği tayin","renk":"#5b3a34"},
+ {"id":"ortak-temel-egitim","dosya":"ortak-temel-egitim.pdf","ad":"Ortak Temel Ferdî Eğitim Konuları","kod":"Eğitici ders notları","diger":"ortak temel eğitici ders notları broşür","renk":"#565a26"},
+ {"id":"kbrn-brosuru","dosya":"kbrn-brosuru.pdf","ad":"KBRN Bilgi Broşürü","kod":"TSK KBRN Okulu","diger":"kbrn nbc kimyasal biyolojik radyolojik nükleer","renk":"#7b6a16"},
+ {"id":"harita-bilgisi","dosya":"harita-bilgisi.pdf","ad":"Harita Bilgisi","kod":"KKT 164-3 ders özeti","diger":"164-3 harita okuma kkt","renk":"#2c5a4a"},
+ {"id":"harita-cantasi","dosya":"harita-cantasi.pdf","ad":"Harita Çantasında Taşınabilecek Malzemeler","kod":"Malzeme listesi","diger":"harita çantası","renk":"#2f4f4a"},
+ {"id":"topcu-muhimmati","dosya":"topcu-muhimmati.pdf","ad":"Topçu Mühimmatı ve Tapaları","kod":"Tamamlayıcı ders notu","diger":"05 mühimmat ders notu mermi barut tapa","renk":"#1f3550"},
+ {"id":"tam-atim-unsurlari","dosya":"tam-atim-unsurlari.pdf","ad":"Tam Atım Unsurları","kod":"Mermi, tapa ve barut çizelgesi","diger":"tam atım","renk":"#6b4a22","unlem_i":true},
+ {"id":"yitp","dosya":"yitp.pdf","ad":"YİTP Genel Özellikleri ve Parçaları","kod":"Yer Ölçme, G 69-01","diger":"yitp yer ölçme istikamet tespit yön bulma ataletsel","renk":"#33415c"},
+ {"id":"sifirlama-kagitlari","dosya":"sifirlama-kagitlari.pdf","ad":"Sıfırlama Kâğıtları","kod":"25 metre hedef kâğıtları","diger":"sıfırlama atışı hedef kağıdı mpt 55 nişan","renk":"#4a4a46","sayfalar":[1,2,3,4,6,7,8]}
+]

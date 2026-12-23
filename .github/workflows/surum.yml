@@ -1,0 +1,29 @@
+name: Sürüm yayınla
+# package.json içindeki "version" yükseltilip main dalına gönderilince APK derlenir ve Releases'a eklenir.
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  yayinla:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          v=$(node -p "require('./package.json').version"); echo "v=$v" >> "$GITHUB_OUTPUT"
+          gh release view "v$v" >/dev/null 2>&1 && echo "var=1" >> "$GITHUB_OUTPUT" || true
+      - if: steps.s.outputs.var != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANAHTAR_B64: ${{ secrets.ANAHTAR_B64 }}
+          ANAHTAR_SIFRE: ${{ secrets.ANAHTAR_SIFRE }}
+          ANAHTAR: ${{ runner.temp }}/talimname.keystore
+        run: |
+          sudo apt-get update && sudo apt-get install -y aapt apksigner zipalign libandroid-23-java dalvik-exchange default-jdk-headless
+          npm ci
+          echo "$ANAHTAR_B64" | base64 -d > "$ANAHTAR"
+          ./derle.sh
+          v=${{ steps.s.outputs.v }}
+          gh release create "v$v" "cikti/talimname-$v.apk" --title "Talimname $v" --notes-file YENILIKLER.md
