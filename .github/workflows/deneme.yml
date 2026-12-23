@@ -39,6 +39,7 @@ jobs:
           git push -qf "https://x-access-token:$T@github.com/${{ github.repository }}" deneme-apk
   model:
     runs-on: ubuntu-24.04
+    strategy: { fail-fast: false, matrix: { secenek: ['11 140 duz', '11 140 ters', '6 140 ters', '6 140 duz'] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -46,10 +47,10 @@ jobs:
       - run: |
           pip install -q litert-lm; mkdir -p sonuc
           curl -sSL -o /tmp/m.litertlm "$MODEL"; sha256sum /tmp/m.litertlm > sonuc/model.txt; stat -c %s /tmp/m.litertlm >> sonuc/model.txt
-          npm ci; node araclar/zeka_istemleri.mjs > /tmp/c.json; python araclar/model_testi.py /tmp/m.litertlm /tmp/c.json sonuc/model.json sonuc/model.md 2> /tmp/hata.txt || { tail -40 /tmp/hata.txt > sonuc/model-hata.txt; exit 1; }
+          npm ci; node araclar/zeka_istemleri.mjs ${{ matrix.secenek }} > /tmp/c.json; AD="model-$(echo '${{ matrix.secenek }}' | tr ' ' '-')"; python araclar/model_testi.py /tmp/m.litertlm /tmp/c.json sonuc/$AD.json sonuc/$AD.md 2> /tmp/hata.txt || { tail -40 /tmp/hata.txt > sonuc/model-hata.txt; exit 1; }
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: sonuc-model, path: sonuc }
+        with: { name: "sonuc-model-${{ matrix.secenek }}", path: sonuc }
   telefon:
     needs: apk
     runs-on: ubuntu-24.04

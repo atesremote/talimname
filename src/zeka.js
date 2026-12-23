@@ -13,8 +13,8 @@ Kurallar:
 `;
 export const yonerge = soru => TEMEL + (soruAyir(soru).sik
   ? `- Soru çoktan seçmeli. Yalnızca iki satır yaz.
-- Birinci satır: doğru şıkkı gösteren bilgiyi tek cümleyle yaz.
-- İkinci satır: Cevap: (doğru şıkkın harfi)`
+- Birinci satır "Kitapta:" ile başlar ve soruyu cevaplayan bilgiyi kaynaktan aktarır.
+- İkinci satır "Cevap:" ile başlar ve bu bilgiye uyan şıkkın harfini yazar. Başka satır yazma.`
   : `- İlk cümlede doğrudan soruyu cevapla. En çok üç cümle yaz.`);
 
 // Fotoğraftan gelen soruda şıkları kökten ayır
@@ -27,7 +27,7 @@ export function soruAyir(metin) {
 }
 
 const soruCumlesi = /aşağıdaki(lerden|\s)|hangisi(dir)?\s*\?|boşlu(ğu|k)\s+doldur/i;
-const temizle = m => m.replace(/[●•]+/g, ' ').replace(/([-_.])\1{4,}/g, ' ').replace(/\s+/g, ' ');
+const temizle = m => m.replace(/[\u200b\u200c\u200d\ufeff]/g, '').replace(/[●•]+/g, ' ').replace(/([-_.])\1{4,}/g, ' ').replace(/\s+/g, ' ');
 // Modelin okuyacağı yerler: sayfa araması ile paragraf puanı birleştirilir. Sorunun cümlesi kitapta geçmese de konu bulunur.
 export function pasajlar(arama, soru, { adet = 6, kelime = 130 } = {}) {
   const K = arama.kitaplar, P = arama.parcalar ||= parcala2(K); arama.parcaDizini(P);
@@ -55,7 +55,8 @@ export function bilinmeyenAd(arama, soru) {
   return w.filter((x, i) => /^[A-ZÇĞİÖŞÜ][a-zçğıöşü]{3,}|^(?=.*\d)(?=.*[A-Za-z])[\w-]{3,}/.test(x)).map(x => x.replace(/['’].*$|[^\p{L}\p{N}-]+$/gu, '')).filter(x => !arama.biliyor(x));
 }
 
-export const istem = (soru, p) => p.map(x => `[${x.no}] ${x.kitap.ad}, sayfa ${x.yer.si + 1}\n${x.metin}`).join('\n\n') + `\n\nSoru: ${soru.trim().slice(0, 1200)}`;
+// En ilgili kaynak sorunun hemen üstünde dursun: küçük model yakındakini daha iyi okur
+export const istem = (soru, p, ters = true) => (ters ? [...p].reverse() : p).map(x => `[${x.no}] ${x.kitap.ad}, sayfa ${x.yer.si + 1}\n${x.metin}`).join('\n\n') + `\n\nSoru: ${soru.trim().slice(0, 1200)}`;
 
 const YAZI = { bir: 1, iki: 2, uc: 3, dort: 4, bes: 5, alti: 6, yedi: 7, sekiz: 8, dokuz: 9, on: 10, yirmi: 20, otuz: 30, kirk: 40, elli: 50, altmis: 60, yetmis: 70, seksen: 80, doksan: 90, yuz: 100 };
 const ONLUK = new Set([10, 20, 30, 40, 50, 60, 70, 80, 90]);

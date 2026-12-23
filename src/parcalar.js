@@ -4,7 +4,7 @@ function baslikBas(w, i) { let j = i; while (j > 0 && i - j < 14 && !/[.;)]$|^\d
 export function parcala2(kitaplar, boy = 110, adim = 78) {
   const r = [];
   kitaplar.forEach((k, ki) => { if (k.soru) return; k.metin.forEach((m, si) => {
-    const w = m ? m.split(' ') : []; if (w.length < 6) return;
+    const w = m ? m.split(' ') : []; if (w.length < 6 || (m.match(/\d[-–]\d{1,3} \d{1,2}\. /g) || []).length > 4) return; // içindekiler sayfası kaynak olmaz
     const bas = [0]; w.forEach((x, i) => { if (/^madde$/i.test(x) && /^\d+/.test(w[i + 1] || '') && /^[–\-(:]/.test(w[i + 2] || '') && i > 12) bas.push(baslikBas(w, i)); }); // madde başından yeni parça
     bas.forEach((b, j) => { const s = bas[j + 1] ?? w.length; for (let a = b; a < s; a += adim) { r.push([ki, si, a, Math.min(s, a + boy)]); if (a + boy >= s) break; } });
   }); });

@@ -25,7 +25,7 @@
 ],
 [
 "Zehirli gaz alarmında maskeyi ne kadar sürede takmalıyım?",
-"15|on ?beş"
+"\\b15\\b|on ?beş"
 ],
 [
 "Bacağı kopan bir arkadaşıma ilk olarak ne yapmalıyım?",
@@ -41,7 +41,7 @@
 ],
 [
 "Şeker hastası olan biri askerlik yapabilir mi?",
-"diyabet|şeker|elveriş"
+"diyabet|diabet|40|41|komplikasyon"
 ],
 [
 "Subay olmak için en az boy kaç olmalı?",
@@ -57,15 +57,15 @@
 ],
 [
 "Atış yaparken tüfeğim ateş almazsa ne yapmalıyım?",
-"tutukluk|kurma|namlu|hedef"
+"tutukluk|bekle|kurma kolu"
 ],
 [
 "Mayın olduğundan şüphelendiğim bir cisim gördüm, ne yapayım?",
-"dokun|yaklaş|dur|bildir|işaret"
+"dokun|yaklaş|dürbün|bildir"
 ],
 [
 "Bakaya kalan ya da izinden geç dönen askere ne olur?",
-"izin tecavüz|ceza|hapis|alt[ıi]"
+"alt[ıi] aya|dönmeye mecbur|izin tecavüz"
 ],
 [
 "Mermi başına takılan kör tapayı atıştan önce çıkarmak gerekir mi?",
@@ -73,7 +73,7 @@
 ],
 [
 "Komutan bana suç olan bir emir verirse uymak zorunda mıyım?",
-"suç|kanun|mesul|sorumlu"
+"suç.{0,60}(maksa|müştere|iştirak)|sorumlu|mesul"
 ],
 [
 "Askerin emekli maaşı bugün kaç liradır?",
@@ -89,27 +89,27 @@
 ],
 [
 "Kendisine bağlı personele emir verme yetkisi bulunan kişi aşağıdakilerden hangisidir?\nA) Üst\nB) Ast\nC) Amir\nD) Kıdemli",
-"Cevap:\\W*C"
+"(Cevap:\\W*|^\\W*)(?-i:C)"
 ],
 [
 "1) Aşağıdakilerden hangisi kör tapanın görevidir?\nA) Mermiyi ateşlemek\nB) Mermi içindeki patlayıcıyı dış etkilerden korumak\nC) Barutu yakmak\nD) Namluyu temizlemek",
-"Cevap:\\W*B"
+"(Cevap:\\W*|^\\W*)(?-i:B)"
 ],
 [
 "Çok sayıda yaralının olduğu yerde tek ilk yardımcısın ve bir yaralının kolu kopmuş. Hangi yöntemi uygularsın?\nA) Kalp masajı\nB) Turnike\nC) Suni solunum\nD) Sırtta taşıma",
-"Cevap:\\W*B"
+"(Cevap:\\W*|^\\W*)(?-i:B)"
 ],
 [
 "Subay ve astsubaylar yılda kaç gün planlı izin kullanabilir?\nA) 15\nB) 20\nC) 30\nD) 60",
-"Cevap:\\W*C"
+"(Cevap:\\W*|^\\W*)(?-i:C)"
 ],
 [
 "Koruyucu maske kaç saniyede takılır?\nA) 5\nB) 9\nC) 15\nD) 30",
-"Cevap:\\W*C"
+"(Cevap:\\W*|^\\W*)(?-i:C)"
 ],
 [
 "Gece yön bulmada en güvenilir yıldız hangisidir?\nA) Venüs\nB) Kutup yıldızı\nC) Sirius\nD) Mars",
-"Cevap:\\W*B"
+"(Cevap:\\W*|^\\W*)(?-i:B)"
 ],
 [
 "Sakal bırakabilir miyim?",
