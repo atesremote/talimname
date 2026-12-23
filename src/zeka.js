@@ -57,7 +57,7 @@ function sayilar(m) {
 }
 // Cevapta olup kaynakta olmayan sayılar: küçük modelin en tehlikeli hatası
 export function denetle(cevap, soru, p) {
-  const bulunamadi = !cevap.trim() || /BULUNAMADI/.test(cevap) || (cevap.length < 220 && /(belirtilme|verilme|bulunma|yer alma|geçme)(miş|mekte|mamak|makta)/i.test(cevap));
+  const bulunamadi = !cevap.trim() || /BULUNAMADI/.test(cevap) || (!soruAyir(soru).sik && cevap.length < 220 && /(belirtilme|verilme|bulunma|yer alma|geçme)(miş|mekte|mamak|makta)/i.test(cevap));
   const kaynak = sayilar(p.map(x => x.metin).join(' ') + ' ' + soru);
   const temiz = cevap.replace(/\[\s*\d+(?:\s*,\s*\d+)*\s*\]/g, ' ').replace(/^\s*\d+[.)]\s/gm, ' ');
   const supheli = [...new Set((parcala(temiz).map(x => (x.match(/^\d+(\.\d+)?/) || [])[0]).filter(Boolean)))].filter(x => !kaynak.has(x) && !kaynak.has(x.replace('.', '')));
