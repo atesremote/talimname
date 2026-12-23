@@ -1,4 +1,3 @@
-- 10 yeni kitap: Disiplin Kanunu, Askeri Ceza Kanunu, Personel Kanunu, İzin Yönetmeliği, Atama Bilgi Notu, Ortak Temel Ferdî Eğitim, KBRN Broşürü, Harita Bilgisi, YİTP, Sıfırlama Kâğıtları
-- Arama artık günlük dili anlıyor ("askerden kaçmanın cezası", "babam öldü kaç gün izin")
-- "Disiplin kanunu madde 21" yazınca doğrudan o madde açılıyor
-- En iyi sonucun altında cümlenin geçtiği diğer sayfalar listeleniyor
+- Yapay zekâ: ana ekranın altından indir (2,6 GB), sorularını internetsiz ve kaynak sayfasıyla cevaplasın. En az 6 GB RAM gerekir, 8 GB önerilir.
+- Kamera: arama çubuğunun sağındaki düğmeyle sorunun fotoğrafını çek, çerçevele, cevabını al. Yapay zekâyı indirmediysen metni kitaplarda arar.
+- Cevaptaki bir sayı kaynakta geçmiyorsa uygulama seni uyarır.

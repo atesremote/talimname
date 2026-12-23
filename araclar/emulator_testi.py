@@ -57,6 +57,8 @@ try:
         if i == 0: ekran("9-sor")
         js("document.querySelector('#araForm').requestSubmit()")
         yaz(q, "→ sn", bekle("__uyg.cevap&&__uyg.cevap.bitti", 700, 3)); yaz(js("document.querySelector('.cevapKart')?.innerText")); time.sleep(1); ekran(f"cevap-{i}")
+    js("window.fotoMetin('7) Astının ve maiyetinin üstünde emretmek\\nsalahiyetini haiz kimseye ne denir?\\nA) Üst\\nB) Ast\\nC) Amir\\nD) Kıta');document.querySelector('#metinTamam').click()")
+    yaz("şıklı → sn", bekle("__uyg.cevap&&__uyg.cevap.bitti", 700, 3)); yaz(js("document.querySelector('.cevapKart')?.innerText")); time.sleep(1); ekran("cevap-foto")
     js("document.querySelector('.kaynakS').click()"); yaz("kitap", bekle("!document.querySelector('#tuval').hidden&&!__uyg.okur.mesgul", 200)); time.sleep(3); ekran("kitap")
 except BaseException:
     import traceback; yaz(traceback.format_exc()); ekran('hata'); raise

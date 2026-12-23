@@ -3,7 +3,7 @@ import { kapak } from './kapak.js';
 import { Okuyucu } from './okuyucu.js';
 import { sesHazirla, titre } from './ses.js';
 import * as H from './hesap.js';
-import { yonerge, soruAyir, pasajlar, istem, denetle } from './zeka.js';
+import { yonerge, soruAyir, pasajlar, istem, denetle, sadelestir, eskiyebilir } from './zeka.js';
 
 const $ = s => document.querySelector(s), el = (t, c, m) => { const e = document.createElement(t); if (c) e.className = c; if (m != null) e.textContent = m; return e; };
 const kok = document.documentElement;
@@ -139,11 +139,11 @@ window.zekaBitti = (no, hata) => {
   if (hata && !c.metin) { c.yazi.classList.remove('bekle'); c.yazi.textContent = hata; return; }
   const d = denetle(c.metin, c.soru, c.p);
   if (d.bulunamadi) { c.yazi.classList.remove('bekle'); c.yazi.textContent = 'Kitaplarda bu sorunun net cevabını bulamadım. Şu sayfalar ilgili olabilir:'; }
-  else { cevapYaz(c, c.metin.trim()); if (hata) c.kart.append(el('p', 'uyari', hata)); if (d.supheli.length) c.kart.append(el('p', 'uyari', `Cevaptaki ${d.supheli.join(', ')} sayısı kaynak metinde geçmiyor. Aşağıdaki sayfadan kontrol et.`)); }
+  else { cevapYaz(c, sadelestir(c.metin, c.soru)); if (eskiyebilir(c.soru, c.metin)) c.kart.append(el('p', 'uyari', 'Kitaplardaki tutarlar ve süreler eski olabilir. Güncel hükmü ayrıca kontrol et.')); if (hata) c.kart.append(el('p', 'uyari', hata)); if (d.supheli.length) c.kart.append(el('p', 'uyari', `Cevaptaki ${d.supheli.join(', ')} sayısı kaynak metinde geçmiyor. Aşağıdaki sayfadan kontrol et.`)); }
   const k = el('div', 'kaynaklar'), goster = d.atif.length ? c.p.filter(x => d.atif.includes(x.no)) : c.p.slice(0, 3);
   for (const x of goster) {
     const s = el('button', 'kaynakS'), cv = el('canvas', 'kapak'), t = kapak(x.kitap); s.dataset.no = x.no; cv.width = t.width >> 2; cv.height = t.height >> 2; cv.getContext('2d').drawImage(t, 0, 0, cv.width, cv.height);
-    s.append(el('b', '', '' + x.no), cv, el('span', '', `${x.kitap.ad}, sayfa ${x.yer.si + 1}`)); s.onclick = () => kitapAc({ kitap: x.kitap, yerler: c.p.filter(z => z.kitap === x.kitap).map(z => z.yer) }, s, c.soru, x.yer); k.append(s);
+    s.append(el('b', '', '' + x.no), cv, (() => { const t = el('span', '', `${x.kitap.ad}, sayfa ${x.yer.si + 1}`); t.append(el('small', '', x.kitap.kod)); return t; })()); s.onclick = () => kitapAc({ kitap: x.kitap, yerler: c.p.filter(z => z.kitap === x.kitap).map(z => z.yer) }, s, c.soru, x.yer); k.append(s);
   }
   c.kart.append(k); if (!d.bulunamadi) c.kart.append(el('p', 'dipnot', 'Yapay zekâ yanılabilir. Karar vermeden önce kaynak sayfayı oku.'));
 };

@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: "8.13" }
+        with: { gradle-version: "8.13", cache-read-only: false }
       - run: npm ci && npm run build && npm test
       - name: Derle
         env: { ANAHTAR_B64: "${{ secrets.ANAHTAR_B64 }}", ANAHTAR_SIFRE: "${{ secrets.ANAHTAR_SIFRE }}" }
@@ -21,6 +21,7 @@ jobs:
           mkdir -p sonuc
           if [ -n "$ANAHTAR_B64" ]; then echo "$ANAHTAR_B64" | base64 -d > "$RUNNER_TEMP/t.keystore"; export ANAHTAR="$RUNNER_TEMP/t.keystore"; else echo "IMZA GIZLI DEGERI YOK" > sonuc/imza.txt; fi
           set -o pipefail
+          for i in 1 2 3; do gradle --no-daemon :android:dependencies -q >/dev/null 2>&1 && break; sleep $((i*45)); done
           gradle --no-daemon :android:assembleRelease :android:assembleDebug 2>&1 | tee tam.txt | tail -60 || { grep -nE 'error:|FAILED|What went wrong|e: |> ' tam.txt | head -80 > sonuc/derleme-hata.txt; tail -60 tam.txt >> sonuc/derleme-hata.txt; exit 1; }
           A=$(ls android/build/outputs/apk/release/*.apk)
           ls -la android/build/outputs/apk/*/*.apk > sonuc/apk.txt

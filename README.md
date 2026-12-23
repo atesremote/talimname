@@ -25,6 +25,12 @@ Bir satırı siler ya da şifresini değiştirirsen o kullanıcının oturumu bi
 
 PDF'i `kaynak/` içine koy, `kaynak/kitaplar.json` dosyasına bir satır ekle, `python3 araclar/kitaplik_olustur.py` çalıştır. Taranmış sayfalar OCR ile aranabilir olur. Sayfalarında gizlilik derecesi (HİZMETE ÖZEL vb.) ya da dağıtımı sınırlayan "Yayım ve Muhafaza Talimatı" bulunan belgeler alınmaz.
 
+## Yapay zekâ ve kamera
+
+Model: Gemma 4 E2B (Apache 2.0), Hugging Face'ten uygulama içinden iner ve SHA-256 ile doğrulanır. LiteRT-LM ile cihazda çalışır, ekran kartı desteklenmezse işlemciye geçer. Fotoğraftaki yazıyı ML Kit cihazda okur. `src/zeka.js` ilgili sayfaları seçer ve cevabı denetler.
+
+`main` dışındaki bir dala gönderilen kod `deneme.yml` ile derlenir, gerçek modele sorulur ve sanal telefonda denenir. Sonuçlar `deneme-sonuc` dalına yazılır.
+
 ## Komutlar
 
 Arama çubuğuna `çıkış` yazınca oturum kapatma, `sürüm` yazınca güncelleme denetimi çıkar.

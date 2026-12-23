@@ -57,10 +57,19 @@ function sayilar(m) {
 }
 // Cevapta olup kaynakta olmayan sayılar: küçük modelin en tehlikeli hatası
 export function denetle(cevap, soru, p) {
-  const bulunamadi = /BULUNAMADI/.test(cevap) || !cevap.trim();
+  const bulunamadi = !cevap.trim() || (/BULUNAMADI/.test(cevap) && !/Cevap\s*:\s*[("*]*[A-Ea-e]\b/.test(cevap));
   const kaynak = sayilar(p.map(x => x.metin).join(' ') + ' ' + soru);
   const temiz = cevap.replace(/\[\s*\d+(?:\s*,\s*\d+)*\s*\]/g, ' ').replace(/^\s*\d+[.)]\s/gm, ' ');
   const supheli = [...new Set((parcala(temiz).map(x => (x.match(/^\d+(\.\d+)?/) || [])[0]).filter(Boolean)))].filter(x => !kaynak.has(x) && !kaynak.has(x.replace('.', '')));
   const atif = [...new Set([...cevap.matchAll(/\[\s*(\d+(?:\s*,\s*\d+)*)\s*\]/g)].flatMap(m => m[1].split(',').map(Number)))].filter(n => p.some(x => x.no === n));
   return { bulunamadi, supheli, atif };
 }
+
+// Şıklı soruda model şıkları uzun uzun gezer; ekrana sonuç ve ilk gerekçe yeter
+export function sadelestir(cevap, soru) {
+  if (!soruAyir(soru).sik) return cevap.trim();
+  const m = [...cevap.matchAll(/Cevap\s*:\s*[("*]*([A-Ea-e])\b/g)].pop(); if (!m) return cevap.trim();
+  const neden = cevap.slice(0, m.index).split(/\n+/).map(x => x.trim()).filter(x => x && !/^\W*[A-E]\s*(\)|:|şıkkı)/.test(x) && !/seçenek|şıkları|doğru şık/i.test(x));
+  return `Cevap: ${m[1].toUpperCase()}\n${neden.slice(0, 2).join(' ')}`.trim();
+}
+export const eskiyebilir = (soru, cevap) => /\blira|\bTL\b|maaş|ücret|tazminat/i.test(cevap) && /\d/.test(cevap) || /bugün|şu an|güncel|bu yıl/i.test(soru);

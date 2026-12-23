@@ -30,6 +30,7 @@ jobs:
           test -n "$ANAHTAR_B64" -a -n "$ANAHTAR_SIFRE" || { echo "::error::ANAHTAR_B64 ya da ANAHTAR_SIFRE gizli değeri yok"; exit 1; }
           npm ci && npm run build && npm test
           echo "$ANAHTAR_B64" | base64 -d > "$ANAHTAR"
+          for i in 1 2 3; do gradle --no-daemon :android:dependencies -q >/dev/null 2>&1 && break; sleep $((i*45)); done
           gradle --no-daemon :android:assembleRelease
           v=${{ steps.s.outputs.v }}; f="talimname-$v.apk"; cp android/build/outputs/apk/release/*.apk "$f"
           # Kurulu uygulamalar ancak aynı imzayla güncellenir
