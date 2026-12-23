@@ -149,14 +149,26 @@ class Zeka {
     private void ac() throws Exception {
         if (motor != null) return;
         if (p.getBoolean("gpuDeneniyor", false)) p.edit().putBoolean("gpuYok", true).putBoolean("gpuDeneniyor", false).commit();
-        if (!p.getBoolean("gpuYok", false)) {
+        if (!p.getBoolean("gpuYok", false) && openclVar()) {
             p.edit().putBoolean("gpuDeneniyor", true).commit();
             Engine e = null;
-            try { e = new Engine(ayar(new Backend.GPU())); e.initialize(); motor = e; ekranKarti = true; return; }
+            try { e = new Engine(ayar(new Backend.GPU())); e.initialize(); motor = e; ekranKarti = true; Log.i("Talimname", "Yapay zekâ ekran kartıyla açıldı"); return; }
             catch (Throwable t) { kapatSessiz(e); p.edit().putBoolean("gpuYok", true).putBoolean("gpuDeneniyor", false).commit(); }
         }
         Engine e = new Engine(ayar(new Backend.CPU(null, null)));
-        e.initialize(); motor = e; ekranKarti = false;
+        e.initialize(); motor = e; ekranKarti = false; Log.i("Talimname", "Yapay zekâ işlemciyle açıldı");
+    }
+    /** Kütüphane ekran kartını OpenCL ile kullanır; yoksa motor açılır ama cevap üretemez ve kapanırken kilitlenir. */
+    private static boolean openclVar() {
+        for (String y : new String[]{"/vendor/lib64/libOpenCL.so", "/system/vendor/lib64/libOpenCL.so", "/system/lib64/libOpenCL.so", "/odm/lib64/libOpenCL.so",
+                "/vendor/lib64/libOpenCL-pixel.so", "/vendor/lib64/egl/libGLES_mali.so", "/vendor/lib64/libPVROCL.so"})
+            if (new File(y).exists()) return true;
+        return false;
+    }
+    /** Bozulan motoru ayrı iş parçacığında kapatır; kapanış takılsa bile yeni motor açılabilir. */
+    private void birak() {
+        final Engine m = motor; motor = null; ekranKarti = false;
+        Thread t = new Thread(new Runnable() { @Override public void run() { kapatSessiz(m); } }); t.setDaemon(true); t.start();
     }
     private EngineConfig ayar(Backend a) { return new EngineConfig(model().getPath(), a, null, null, 4096, null, c.getCacheDir().getPath()); }
     private static void kapatSessiz(AutoCloseable x) { try { if (x != null) x.close(); } catch (Throwable ignored) { } }
@@ -198,9 +210,9 @@ class Zeka {
                 if (benim != sira) return;
                 if (hata[0] == null) { bitti(no, null); return; }
                 if (!basladi[0] && ekranKarti) { // sürücü modeli açtı ama çalıştıramadı: işlemciyle baştan dene
-                    p.edit().putBoolean("gpuYok", true).putBoolean("gpuDeneniyor", false).commit(); kapat(); continue;
+                    p.edit().putBoolean("gpuYok", true).putBoolean("gpuDeneniyor", false).commit(); birak(); continue;
                 }
-                kapat();
+                birak();
                 bitti(no, basladi[0] ? "Cevap yarıda kaldı. Yeniden dene." : "Yapay zekâ başlatılamadı. Diğer uygulamaları kapatıp yeniden dene.");
                 return;
             }

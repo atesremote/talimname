@@ -56,9 +56,11 @@ try:
         js(f"(()=>{{const g=document.querySelector('#ara');g.value={json.dumps(q)};g.dispatchEvent(new Event('input'))}})()"); time.sleep(2)
         if i == 0: ekran("9-sor")
         js("document.querySelector('#araForm').requestSubmit()")
-        yaz(q, "→ sn", bekle("__uyg.cevap&&__uyg.cevap.bitti", 700, 3)); yaz(js("document.querySelector('.cevapKart')?.innerText")); time.sleep(1); ekran(f"cevap-{i}")
+        yaz(q, "→ sn", bekle("__uyg.cevap&&__uyg.cevap.bitti", 420, 3)); yaz(js("document.querySelector('.cevapKart')?.innerText")); time.sleep(1); ekran(f"cevap-{i}")
+    if not js("!!(__uyg.cevap&&__uyg.cevap.bitti)"):
+        adb('root'); time.sleep(4); pid = adb('shell', 'pidof', P).stdout.decode().strip(); adb('shell', 'debuggerd', '-b', pid); yaz(adb('shell', f'debuggerd -b {pid} | grep -A22 -iE "pool-|litert" | head -120').stdout.decode()); raise SystemExit('cevap gelmedi')
     js("window.fotoMetin('7) Astının ve maiyetinin üstünde emretmek\\nsalahiyetini haiz kimseye ne denir?\\nA) Üst\\nB) Ast\\nC) Amir\\nD) Kıta');document.querySelector('#metinTamam').click()")
-    yaz("şıklı → sn", bekle("__uyg.cevap&&__uyg.cevap.bitti", 700, 3)); yaz(js("document.querySelector('.cevapKart')?.innerText")); time.sleep(1); ekran("cevap-foto")
+    yaz("şıklı → sn", bekle("__uyg.cevap&&__uyg.cevap.bitti", 420, 3)); yaz(js("document.querySelector('.cevapKart')?.innerText")); time.sleep(1); ekran("cevap-foto")
     js("document.querySelector('.kaynakS').click()"); yaz("kitap", bekle("!document.querySelector('#tuval').hidden&&!__uyg.okur.mesgul", 200)); time.sleep(3); ekran("kitap")
 except BaseException:
     import traceback; yaz(traceback.format_exc()); ekran('hata'); raise
