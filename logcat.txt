@@ -1,0 +1,215 @@
+12-23 22:26:01.051   360   360 D nativeloader: InitDefaultPublicLibraries for_preload=0: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libclang_rt.hwasan-aarch64-android.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-23 22:26:13.538  1046  1046 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-23 22:26:19.458   549   575 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-23 22:26:19.458   549   575 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-23 22:26:19.458   549   575 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-23 22:26:19.845  1981  2504 W chromium: [1223/222619.845504:WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-23 22:26:21.933   549   577 I ActivityManager: Start proc 2908:com.android.chrome/u0a149 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-23 22:26:25.490   549   577 I ActivityManager: Start proc 3339:com.google.android.webview:webview_service/u0a133 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-23 22:26:32.653   549   577 I ActivityManager: Start proc 4228:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.atesremote.talimname/org.chromium.content.app.SandboxedProcessService0:0}
+12-23 22:26:32.749  4228  4228 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-23 22:26:33.021   549  2242 I ActivityManager: Start proc 4306:com.google.android.webview:webview_apk/u0a133 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-23 22:26:33.867  4306  4397 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-23 22:26:36.717  4228  4260 I chromium: [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 4360
+12-23 22:26:55.199  4635  5310 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@63edb60
+12-23 22:29:56.166  4077  6481 E emote.talimname: No implementation found for void com.google.ai.edge.litertlm.NativeLibraryLoader.nativeCheckLoaded() (tried Java_com_google_ai_edge_litertlm_NativeLibraryLoader_nativeCheckLoaded and Java_com_google_ai_edge_litertlm_NativeLibraryLoader_nativeCheckLoaded__) - is the library loaded, e.g. System.loadLibrary?
+12-23 22:29:56.174  4077  6497 W native  : W0000 00:00:1798064996.174231    6497 litert_lm_loader.cc:407] Section not found: SP_Tokenizer
+12-23 22:29:56.175  4077  6481 I litert  : [environment.cc:36] Creating LiteRT environment with options
+12-23 22:29:56.175  4077  6481 W litert  : [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+12-23 22:29:56.176  4077  6481 I litert  : [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x782f7542cda0, name=LiteRT GPU
+12-23 22:29:56.176  4077  6481 I litert  : [gpu_registry.cc:121] Statically linked GPU accelerator registered.
+12-23 22:29:56.176  4077  6481 I litert  : [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x782f7542bd70, name=CpuAccelerator
+12-23 22:29:56.176  4077  6481 I litert  : [cpu_registry.cc:73] XNNPACK CPU accelerator registered.
+12-23 22:29:56.250  4077  6481 I litert  : [environment.cc:36] Creating LiteRT environment with options
+12-23 22:29:56.251  4077  6481 W litert  : [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+12-23 22:29:56.251  4077  6481 I litert  : [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x782f75439980, name=LiteRT GPU
+12-23 22:29:56.251  4077  6481 I litert  : [gpu_registry.cc:121] Statically linked GPU accelerator registered.
+12-23 22:29:56.251  4077  6481 I litert  : [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x782f75439670, name=CpuAccelerator
+12-23 22:29:56.252  4077  6481 I litert  : [cpu_registry.cc:73] XNNPACK CPU accelerator registered.
+12-23 22:29:56.252  4077  6481 W native  : W0000 00:00:1798064996.252203    6481 litert_lm_loader.cc:407] Section not found: ExecutorMetadataProto
+12-23 22:29:56.252  4077  6481 I litert  : [magic_number_utils.cc:101] Loaded: num_subgraphs=976, num_signatures=4
+12-23 22:29:56.252  4077  6481 I litert  : [magic_number_utils.cc:109]   signature=decode, subgraph_index=0, num_tensors=2703, num_inputs=35, num_outputs=32, num_ops=2068
+12-23 22:29:56.252  4077  6481 I litert  : [magic_number_utils.cc:109]   signature=prefill_1024, subgraph_index=1, num_tensors=1454, num_inputs=35, num_outputs=30, num_ops=1107
+12-23 22:29:56.253  4077  6481 I litert  : [magic_number_utils.cc:109]   signature=prefill_128, subgraph_index=2, num_tensors=1454, num_inputs=35, num_outputs=30, num_ops=1107
+12-23 22:29:56.253  4077  6481 I litert  : [magic_number_utils.cc:109]   signature=verify, subgraph_index=3, num_tensors=2887, num_inputs=35, num_outputs=32, num_ops=2243
+12-23 22:29:56.255  4077  6481 I litert  : [magic_number_utils.cc:113] Magic number configs: num_configs=1
+12-23 22:29:56.255  4077  6481 I litert  : [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+12-23 22:29:56.263  4077  6481 I litert  : [magic_number_utils.cc:536] 439 tensors of signature decode have been updated for magic number  32003 to target number 4096
+12-23 22:29:56.265  4077  6481 I litert  : [magic_number_utils.cc:536] 271 tensors of signature prefill_1024 have been updated for magic number  32003 to target number 4096
+12-23 22:29:56.272  4077  6481 I litert  : [magic_number_utils.cc:536] 270 tensors of signature prefill_128 have been updated for magic number  32003 to target number 4096
+12-23 22:29:56.276  4077  6481 I litert  : [magic_number_utils.cc:536] 444 tensors of signature verify have been updated for magic number  32003 to target number 4096
+12-23 22:29:56.277  4077  6481 I litert  : [compiled_model.cc:963] Flatbuffer model initialized directly from incoming litert model.
+12-23 22:29:56.340  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.340  4077  6481 I tflite  : XNNPack weight cache build for '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache' started.
+12-23 22:29:56.382  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.385  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.388  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.409  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.411  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.415  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.417  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.433  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.434  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.436  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.438  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.455  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.456  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.458  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.460  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.476  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.477  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.482  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.485  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.501  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.502  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.504  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.506  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.522  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.523  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.526  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.527  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.542  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.543  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.546  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.547  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.563  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.564  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.566  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.567  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.583  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.584  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.588  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.592  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.607  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.608  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.610  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.612  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.627  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.628  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.630  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.632  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.647  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.648  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.650  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.652  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.668  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.668  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.671  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.672  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.688  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.688  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.692  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.696  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.711  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.712  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.714  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.715  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.789  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.790  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.792  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.794  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.867  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.869  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.871  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.873  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.946  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.947  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.950  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:56.952  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.025  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.026  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.030  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.035  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.108  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.110  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.112  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.114  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.187  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.188  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.190  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.192  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.265  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.267  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.269  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.270  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.344  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.345  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.347  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.349  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.423  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.424  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.427  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.431  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.505  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.506  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.508  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.510  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.583  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.584  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.586  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.588  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.662  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.663  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.665  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.667  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.740  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.741  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.743  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.745  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.819  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.820  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.823  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.827  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.901  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.902  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.904  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.906  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.980  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.981  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.983  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:57.985  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:58.060  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:58.061  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:58.063  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:58.065  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:58.140  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:58.141  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:58.144  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:58.146  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:58.223  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:58.225  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:58.228  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:58.233  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:58.308  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:58.309  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:58.896  4077  6481 I tflite  : XNNPack weight cache: written to '/data/user/0/com.atesremote.talimname/cache/gemma-4-e2b.litertlm_1798064980_2588147712.xnnpack_cache'.
+12-23 22:29:58.996  4077  6481 W native  : W0000 00:00:1798064998.996300    6481 litert_lm_loader.cc:407] Section not found: ExecutorMetadataProto
+12-23 22:29:58.996  4077  6481 I litert  : [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+12-23 22:29:58.996  4077  6481 I litert  : [magic_number_utils.cc:109]   signature=embedder, subgraph_index=0, num_tensors=16, num_inputs=1, num_outputs=1, num_ops=8
+12-23 22:29:58.996  4077  6481 I litert  : [magic_number_utils.cc:113] Magic number configs: num_configs=1
+12-23 22:29:58.996  4077  6481 I litert  : [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+12-23 22:29:58.996  4077  6481 I litert  : [compiled_model.cc:963] Flatbuffer model initialized directly from incoming litert model.
+12-23 22:29:58.999  4077  6481 I litert  : [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+12-23 22:29:58.999  4077  6481 I litert  : [magic_number_utils.cc:109]   signature=eoi, subgraph_index=0, num_tensors=1, num_inputs=0, num_outputs=1, num_ops=0
+12-23 22:29:58.999  4077  6481 I litert  : [magic_number_utils.cc:113] Magic number configs: num_configs=1
+12-23 22:29:58.999  4077  6481 I litert  : [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+12-23 22:29:58.999  4077  6481 I litert  : [compiled_model.cc:963] Flatbuffer model initialized directly from incoming litert model.
+12-23 22:29:58.999  4077  6481 I litert  : [compiled_model.cc:2092] Tracked constant output tensor eoi_embedding with locked address
+12-23 22:29:58.999  4077  6481 I litert  : [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+12-23 22:29:58.999  4077  6481 I litert  : [magic_number_utils.cc:109]   signature=eoa, subgraph_index=0, num_tensors=1, num_inputs=0, num_outputs=1, num_ops=0
+12-23 22:29:58.999  4077  6481 I litert  : [magic_number_utils.cc:113] Magic number configs: num_configs=1
+12-23 22:29:58.999  4077  6481 I litert  : [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+12-23 22:29:59.000  4077  6481 I litert  : [compiled_model.cc:963] Flatbuffer model initialized directly from incoming litert model.
+12-23 22:29:59.000  4077  6481 I litert  : [compiled_model.cc:2092] Tracked constant output tensor eoa_embedding with locked address
+12-23 22:29:59.001  4077  6481 I litert  : [magic_number_utils.cc:101] Loaded: num_subgraphs=1, num_signatures=1
+12-23 22:29:59.001  4077  6481 I litert  : [magic_number_utils.cc:109]   signature=per_layer_embedder, subgraph_index=0, num_tensors=83, num_inputs=1, num_outputs=1, num_ops=42
+12-23 22:29:59.001  4077  6481 I litert  : [magic_number_utils.cc:113] Magic number configs: num_configs=1
+12-23 22:29:59.001  4077  6481 I litert  : [magic_number_utils.cc:120]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+12-23 22:29:59.001  4077  6481 I litert  : [compiled_model.cc:963] Flatbuffer model initialized directly from incoming litert model.
+12-23 22:29:59.076  4077  6481 I litert  : [environment.cc:36] Creating LiteRT environment with options
+12-23 22:29:59.076  4077  6481 W litert  : [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+12-23 22:29:59.076  4077  6481 I litert  : [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x782f755344f0, name=LiteRT GPU
+12-23 22:29:59.076  4077  6481 I litert  : [gpu_registry.cc:121] Statically linked GPU accelerator registered.
+12-23 22:29:59.076  4077  6481 I litert  : [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x782f75533a00, name=CpuAccelerator
+12-23 22:29:59.076  4077  6481 I litert  : [cpu_registry.cc:73] XNNPACK CPU accelerator registered.
+12-23 22:29:59.202  4077  6481 I Talimname: Yapay zekâ işlemciyle açıldı

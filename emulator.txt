@@ -1,0 +1,57 @@
+açılış sn 4
+durum {"toplam":2588147712,"ram":7947,"uygun":true,"bos":11400699904,"mobil":false,"durum":"yok","hata":""}
+klavye klavye hidden 336px
+kopya -rw-rw-rw- 1 u0_a192 u0_a192_cache 67988 2026-12-23 22:26 cache/foto.jpg
+
+okuma sn 4
+OCR:
+7) Astının ve maiyetinin üstünde emretmek 
+salahiyetini haiz kimseye ne denir? 
+A) Üst 
+B) Ast 
+C) Amir 
+D) Kita 
+8) Kör tapa merminin neresine takılır, 
+görevi nedir? Şığınak, çağ, iĞNE, ölçü.
+öndeki topResumedActivity=ActivityRecord{7a13181 u0 com.android.camera2/com.android.camera.CaptureActivity t8}
+0 sn {'durum': 'iniyor', 'inen': 274375456, 'yuzde': None, 'hata': None, 'wifi': None}
+18 sn {'durum': 'iniyor', 'inen': 567026464, 'yuzde': None, 'hata': None, 'wifi': None}
+30 sn {'durum': 'iniyor', 'inen': 796590880, 'yuzde': None, 'hata': None, 'wifi': None}
+45 sn {'durum': 'iniyor', 'inen': 1061397280, 'yuzde': None, 'hata': None, 'wifi': None}
+60 sn {'durum': 'iniyor', 'inen': 1351672608, 'yuzde': None, 'hata': None, 'wifi': None}
+72 sn {'durum': 'iniyor', 'inen': 1582506784, 'yuzde': None, 'hata': None, 'wifi': None}
+88 sn {'durum': 'iniyor', 'inen': 1855922976, 'yuzde': None, 'hata': None, 'wifi': None}
+100 sn {'durum': 'iniyor', 'inen': 2089935648, 'yuzde': None, 'hata': None, 'wifi': None}
+115 sn {'durum': 'iniyor', 'inen': 2404983584, 'yuzde': None, 'hata': None, 'wifi': None}
+124 sn {'durum': 'dogrulama', 'inen': None, 'yuzde': 4, 'hata': None, 'wifi': None}
+133 sn {'durum': 'hazir', 'inen': None, 'yuzde': None, 'hata': None, 'wifi': None}
+amir kime denir → sn 33
+Amir, kadro ve kuruluş yönünden bağlı olunan kimse ile amir olarak yetkilendirilmiş olan diğer kişileri ifade eder 1. Amir, makam ve memuriyet itibarıyla emretmek salahiyetini haiz kimsedir 4.
+1
+TSK Disiplin Kanunu, sayfa 1
+6413 sayılı Kanun, 2020 metni
+4
+Askeri Ceza Kanunu, sayfa 3
+1632 sayılı Kanun, 2015 metni
+
+Yapay zekâ yanılabilir. Karar vermeden önce kaynak sayfayı oku.
+kolu kopan arkadaşıma ne yapmalıyım → sn 30
+Kitaplarda bu sorunun net cevabını bulamadım. Şu sayfalar ilgili olabilir:
+1
+Ortak Temel Ferdî Eğitim Konuları, sayfa 56
+Piyade Okulu, eğitici broşürü
+2
+SAR 56 Piyade Tüfeği, sayfa 73
+Üretici kullanım ve bakım kılavuzu
+3
+SAR 56 Piyade Tüfeği, sayfa 109
+Üretici kullanım ve bakım kılavuzu
+şıklı → sn 30
+Cevap: C
+Kitapta: Madde 9 – Amir: Makam ve memuriyet itibariyle emretmek salahiyetini haiz kimsedir. Bunun emri altındakilere maiyet denir. 1
+1
+TSK İç Hizmet Kanunu, sayfa 2
+211 sayılı Kanun, 2015 metni
+
+Yapay zekâ yanılabilir. Karar vermeden önce kaynak sayfayı oku.
+kitap 3

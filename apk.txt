@@ -1,0 +1,11 @@
+-rw-r--r-- 1 runner runner 218605256 Dec 23 22:23 android/build/outputs/apk/debug/android-debug.apk
+-rw-r--r-- 1 runner runner 178468545 Dec 23 22:23 android/build/outputs/apk/release/android-release.apk
+V2 Signer: certificate SHA-256 digest: 8b27a897ea6e36f76371476038f6ea89cddd8f69dccc0e875236ae0f7cdbd9d3
+     1656  1981-01-01 01:01   assets/dexopt/baseline.prof
+      180  1981-01-01 01:01   assets/dexopt/baseline.profm
+  7345092  1981-01-01 01:01   classes.dex
+  3759568  1981-01-01 01:01   classes2.dex
+ 22692856  1981-01-01 01:01   lib/arm64-v8a/liblitertlm_jni.so
+ 11064544  1981-01-01 01:01   lib/arm64-v8a/libmlkit_google_ocr_pipeline.so
+  6781940  1981-01-01 01:01   lib/armeabi-v7a/libmlkit_google_ocr_pipeline.so
+     4132  1981-01-01 01:01   assets/index.html
