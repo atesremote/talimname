@@ -129,7 +129,7 @@ function cevapla(soru) {
   requestAnimationFrame(() => setTimeout(() => { // önce ekran çizilsin
     if (cevap !== c) return; const yok = bilinmeyenAd(arama, soru), dur = m => { c.bitti = true; yazi.classList.remove('bekle'); yazi.textContent = m; };
     if (yok.length) return dur(`Kitapların hiçbirinde “${yok[0]}” geçmiyor, bu yüzden cevap veremiyorum.`);
-    c.p = pasajlar(arama, soru, zeka.ram > 11000 ? { adet: 11, kelime: 140 } : { adet: 6, kelime: 125 });
+    c.p = pasajlar(arama, soru, zeka.ram > 11000 ? { adet: 6, kelime: 140 } : { adet: 6, kelime: 125 });
     if (!c.p.length) return dur('Kitaplarda bu konuyu bulamadım. Soruyu başka kelimelerle dene.');
     const ad = [...new Set(c.p.map(x => x.kitap.ad))]; yazi.textContent = `Okunuyor: ${ad.slice(0, 3).join(', ')}${ad.length > 3 ? ' ve diğerleri' : ''}`;
     Y.zekaSor(c.no, yonerge(soru), istem(soru, c.p));

@@ -39,7 +39,7 @@ jobs:
           git push -qf "https://x-access-token:$T@github.com/${{ github.repository }}" deneme-apk
   model:
     runs-on: ubuntu-24.04
-    strategy: { fail-fast: false, matrix: { secenek: ['11 140 duz', '11 140 ters', '6 140 ters', '6 140 duz'] } }
+    strategy: { fail-fast: false, matrix: { secenek: ['6 140 duz'] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
